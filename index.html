@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privo: মুখোশের আড়ালে কথা বলো</title>
-<meta name="description" content="সাইনআপ নেই, শুধু টেক্সট। অচেনা কারও সাথে বা কোড দিয়ে বন্ধুর সাথে প্রাইভেট চ্যাট।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Privo: talk freely, leave no trace</title>
+<meta name="description" content="No signup, text and voice only. Chat with a random stranger or a friend through a private code.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#f4efe8;--card:rgba(255,255,255,.75);--text:#1d1a2b;--muted:#6d6882;--line:rgba(60,50,110,.13);--blue:#4f6bff;--pink:#ff5c93;--green:#2fd39a;--gold:#ffc766;--g1:#8aa0ff;--g2:#ffa6c4;--wall:#2b2f8f;color-scheme:light}
 :root[data-theme=dark]{--bg:#0b0d1c;--card:rgba(255,255,255,.07);--text:#f1f0fb;--muted:#9a98b8;--line:rgba(255,255,255,.12);--g1:#3a4bd6;--g2:#b02f68;--wall:#1b1f66;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
 body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
 body::before{width:260px;height:260px;background:var(--g1);top:-80px;left:-80px}
@@ -18,7 +18,7 @@ body::after{width:240px;height:240px;background:var(--g2);bottom:-70px;right:-70
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.app{position:relative;z-index:1;max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;height:var(--h,100dvh);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
 .view{flex:1;display:flex;flex-direction:column;min-height:0}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
@@ -68,16 +68,17 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 .bar b{display:block;font-size:15px;line-height:1.2}
 .grow{flex:1;min-width:0}
 .rep{font-size:12px;color:var(--pink);border:1px solid var(--line);background:none;padding:6px 10px;border-radius:12px;font-weight:700}
-#log{flex:1;overflow-y:auto;padding:14px 2px 6px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+#log{flex:1;min-height:0;overflow-y:auto;padding:14px 2px 6px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+#log>*{flex:none}
 .sys{align-self:center;font-size:12px;color:var(--muted);padding:6px 0;text-align:center}
-.mrow{display:flex;flex-direction:column;position:relative;max-width:80%;animation:in .18s ease}
+.mrow{display:flex;flex-direction:column;position:relative;flex:none;max-width:80%;animation:in .18s ease}
 .mrow.me{align-self:flex-end;align-items:flex-end}.mrow.them{align-self:flex-start;align-items:flex-start}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .bub{padding:10px 14px;border-radius:19px;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;touch-action:pan-y;transition:transform .15s;user-select:none;-webkit-user-select:none}
 .me .bub{background:linear-gradient(110deg,var(--blue),var(--pink));color:#fff;border-bottom-right-radius:6px}
 .them .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
 .quote{font-size:12px;opacity:.85;border-left:3px solid var(--gold);padding:2px 8px;margin-bottom:5px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
-.rx{display:flex;gap:3px;margin-top:-6px;position:relative;z-index:1;padding:0 6px}
+.rx:empty{display:none}.rx{display:flex;gap:3px;margin-top:-6px;position:relative;z-index:1;padding:0 6px}
 .rx span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 6px;animation:pop .25s}
 @keyframes pop{from{transform:scale(0)}}
 .picker{display:flex;gap:2px;padding:6px 8px;border-radius:99px;position:absolute;top:-46px;z-index:5;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .15s}
@@ -106,6 +107,41 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 @keyframes rise{to{transform:translateY(-110vh) rotate(-30deg)}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:14px;z-index:60;max-width:90vw}
 .eye{animation:look 4s ease-in-out infinite}@keyframes look{30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.02em}
+.btn.orange{background:linear-gradient(100deg,#ff8a1f,#ff5c93);color:#fff;box-shadow:0 10px 24px -8px rgba(255,138,31,.55)}
+.btn.green{background:linear-gradient(100deg,#2fd39a,#18b5d6);color:#06261c;margin-top:0}
+#panel{margin-top:10px;padding:12px;border-radius:18px;border:1.5px solid #ff8a1f;background:rgba(255,138,31,.09);animation:in .2s}
+#panel .row input{border-color:#ff8a1f}#panel .row .btn{background:#ff8a1f}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tags button{padding:6px 11px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-size:13px}
+.tags button[aria-pressed=true]{border-color:var(--pink);background:rgba(255,92,147,.15)}
+.hbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}
+.seen{font-size:11px;color:var(--muted);margin-top:2px;padding:0 6px}
+.voice{display:flex;align-items:center;gap:10px;min-width:170px}
+.voice .pl{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px;flex:none}
+.them .voice .pl{background:var(--line)}
+.wave{display:flex;gap:2px;align-items:center;height:24px;flex:1}.wave i{width:3px;border-radius:2px;background:currentColor;opacity:.7}
+.voice small{font-size:11px;opacity:.85;white-space:nowrap}
+.fxtag{font-size:10px;opacity:.8}
+#vrec{padding:12px;margin-bottom:8px;border-radius:20px;display:flex;flex-direction:column;gap:10px}
+.fxrow{display:flex;gap:6px;flex-wrap:wrap}
+.fxrow button{padding:6px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:13px}
+.fxrow button[aria-pressed=true]{border-color:var(--green);background:rgba(47,211,154,.18)}
+.vact{display:flex;gap:8px;align-items:center}.vact .t{flex:1;font-variant-numeric:tabular-nums;font-size:14px}
+.vact button{padding:8px 14px;border-radius:14px;font-weight:700;font-size:13px;background:var(--card);border:1px solid var(--line)}
+.vact .go{background:var(--green);color:#06261c;border:0}
+.recdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:ping 1s infinite}
+.bp{position:absolute;width:8px;height:8px;border-radius:50%;left:50%;top:50%;background:var(--pink);animation:bp .5s forwards}
+@keyframes bp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.mrow.gone .bub{transform:scale(0);opacity:0;transition:.35s}
+.frcode{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:6px 10px;border:1.5px dashed var(--gold);border-radius:12px;color:var(--text);font-weight:800;letter-spacing:.12em}
+#game{padding:10px 12px;margin-bottom:8px;border-radius:20px}
+.gh{display:flex;align-items:center;gap:8px;font-size:14px}.gh span{flex:1;color:var(--muted);font-size:13px}.gh button{background:none;font-size:16px;color:var(--muted)}
+#gb{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}
+#gb button{height:64px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:28px;font-weight:800}
+#gb button.x{color:var(--blue)}#gb button.o{color:var(--pink)}#gb button.w{border-color:var(--gold);background:rgba(255,199,102,.2)}
+#ga{display:flex;gap:8px;justify-content:center}#ga button{padding:8px 16px;border-radius:14px;font-weight:700;font-size:13px;background:var(--green);color:#06261c}#ga button+button{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.legal{font-size:12px;color:var(--muted);margin-top:10px}.legal a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -114,6 +150,10 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc783"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient>
 <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7cff"/><stop offset="1" stop-color="#2b2f8f"/></linearGradient>
 <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#e8a93a"/></linearGradient>
+<symbol id="ex-none" viewBox="0 0 120 112"/>
+<symbol id="ex-happy" viewBox="0 0 120 112"><circle cx="42" cy="60" r="10" fill="#fff"/><circle cx="78" cy="60" r="10" fill="#fff"/><path d="M34 63Q42 52 50 63M70 63Q78 52 86 63" fill="none" stroke="#1b1730" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="ex-sad" viewBox="0 0 120 112"><circle cx="42" cy="60" r="10" fill="#fff"/><circle cx="78" cy="60" r="10" fill="#fff"/><circle cx="42" cy="64" r="4.5" fill="#1b1730"/><circle cx="78" cy="64" r="4.5" fill="#1b1730"/><path d="M33 52L50 56M87 52L70 56" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/><path d="M42 72Q39 79 42 82Q45 79 42 72Z" fill="#6bc4ff"/></symbol>
+<symbol id="ex-sleep" viewBox="0 0 120 112"><circle cx="42" cy="60" r="10" fill="#fff"/><circle cx="78" cy="60" r="10" fill="#fff"/><path d="M34 61Q42 68 50 61M70 61Q78 68 86 61" fill="none" stroke="#1b1730" stroke-width="3.2" stroke-linecap="round"/></symbol>
 <symbol id="cat" viewBox="0 0 120 112">
 <polygon points="20,42 18,4 52,24" fill="url(#fur)"/><polygon points="100,42 102,4 68,24" fill="url(#fur)"/>
 <polygon points="25,35 24,14 42,26" fill="#ff9db8"/><polygon points="95,35 96,14 78,26" fill="#ff9db8"/>
@@ -132,142 +172,242 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 
 <div class="app">
 <section class="view" id="home">
-  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span id="onH">…</span> অনলাইন</span><button class="icon" id="theme" aria-label="থিম">◐</button></div></div>
+  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="theme" aria-label="Toggle theme">◐</button></div></div>
   <div class="hero">
-    <svg width="108" height="101"><use href="#cat"/></svg>
-    <h1>মুখোশের আড়ালে,<br><span>মন খুলে কথা বলো</span></h1>
-    <p class="sub">সাইনআপ নেই, প্রোফাইল নেই। চ্যাট শেষ হলেই সব মুছে যায়।</p>
+    <svg width="104" height="97"><use href="#cat"/></svg>
+    <h1>Behind the mask,<br><span>say what you mean</span></h1>
+    <p class="sub">No signup. No profile. Chats vanish when you leave.</p>
     <div class="card glass">
-      <p class="lab">তুমি কে?</p>
-      <div class="seg" id="me"><button data-v="m" aria-pressed="false">ছেলে</button><button data-v="f" aria-pressed="false">মেয়ে</button><button data-v="o" aria-pressed="false">অন্য</button></div>
-      <p class="lab">কার সাথে কথা বলতে চাও?</p>
-      <div class="seg" id="want"><button data-v="m" aria-pressed="false">ছেলে</button><button data-v="f" aria-pressed="false">মেয়ে</button><button data-v="any" aria-pressed="false">যে কেউ</button></div>
-      <label class="consent"><input type="checkbox" id="ok"><span>আমার বয়স <b>১৮+</b>। আমি ভদ্র থাকব: হয়রানি, যৌন কথা, স্প্যাম ও ব্যক্তিগত তথ্য শেয়ার নয়।</span></label>
-      <button class="btn main" id="random" disabled>অপরিচিতের সাথে কথা বলো</button>
-      <button class="btn ghost" id="priv" disabled>কোড দিয়ে প্রাইভেট রুম</button>
-      <div id="panel" hidden><button class="btn ghost" id="create">নতুন কোড বানাও</button><div class="row"><input id="code" maxlength="8" placeholder="কোড লেখো" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">যোগ দাও</button></div></div>
+      <p class="lab">I am</p>
+      <div class="seg" id="me"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button><button data-v="o" aria-pressed="false">Other</button></div>
+      <p class="lab">Looking for</p>
+      <div class="seg" id="want"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button><button data-v="any" aria-pressed="false">Anyone</button></div>
+      <p class="lab">Interests (up to 3, optional)</p>
+      <div class="tags" id="tags"></div>
+      <label class="consent"><input type="checkbox" id="ok"><span>I am <b>18 or older</b>. I'll stay respectful: no harassment, sexual content, spam, numbers, links or personal details.</span></label>
+      <button class="btn main" id="random" disabled>Chat with a stranger</button>
+      <button class="btn orange ghost" id="priv" disabled>Join with a code</button>
+      <div id="panel" hidden><button class="btn green" id="create">Create a new code</button><div class="row"><input id="code" maxlength="8" placeholder="Enter a code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">Join</button></div></div>
     </div>
-    <div class="chips"><span>শূন্য হিস্ট্রি</span><span>শুধু টেক্সট</span><span>বাংলা ও English</span></div>
-    <p class="sub" style="font-size:12px">ফ্রি ম্যাচে পছন্দের জেন্ডার পাওয়ার সম্ভাবনা প্রায় ৫০%। নিজের দেশের কেউ থাকলে আগে তার সাথে মিলবে।</p>
+    <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+    <div class="chips"><span>Zero history</span><span>Text and voice</span><span>Voice effects</span></div>
+    <p class="sub" style="font-size:12px">Free matching honours your preferred gender about half the time. People from your own country come first.</p>
   </div>
 </section>
 
 <section class="view" id="wait" hidden>
-  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span id="onW">…</span> অনলাইন</span></div>
+  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
   <div class="stage">
     <div class="peek"><svg width="180" height="168"><use href="#cat"/></svg></div>
     <div class="wall"><div class="paws"><i></i><i></i></div>
-      <b id="wt" style="font-size:16px">কাউকে খুঁজছি…</b>
+      <b id="wt" style="font-size:16px">Looking for someone…</b>
       <div class="dots" id="wd"><b></b><b></b><b></b></div>
-      <div id="cw" hidden><div class="codebox"><span class="code" id="cs"></span><button class="copy" id="copy">কপি</button></div><p style="font-size:13px;margin-top:8px;opacity:.85">এই কোড একজনকে পাঠাও। একবারই কাজ করবে, ১৫ মিনিট পর মেয়াদ শেষ।</p></div>
-      <button class="cancel" id="cancel">বাতিল</button></div>
+      <div id="cw" hidden><div class="codebox"><span class="code" id="cs"></span><button class="copy" id="copy">Copy</button></div><p style="font-size:13px;margin-top:8px;opacity:.85" id="cn">Send this code to one person. It works once and expires in 15 minutes.</p></div>
+      <button class="cancel" id="cancel">Cancel</button></div>
   </div>
 </section>
 
 <section class="view" id="chat" hidden>
-  <div class="bar glass"><div class="avatar"><svg width="30" height="28"><use href="#cat"/></svg></div><div class="grow"><b id="who">অচেনা বন্ধু</b><span class="pill" style="padding:0"><i class="dot"></i><span id="onC">…</span> অনলাইন</span></div><button class="rep" id="report">রিপোর্ট</button></div>
+  <div class="bar glass"><div class="avatar"><svg viewBox="0 0 120 112" width="32" height="30"><use href="#cat"/><use id="ex" href="#ex-none"/></svg></div><div class="grow"><b id="who">Stranger</b><span class="pill" style="padding:0"><i class="dot"></i><span class="on">…</span> online</span></div><button class="hbtn" id="tm" aria-label="Disappearing messages">⏱ Off</button><button class="hbtn" id="fr" aria-label="Become friends">♡</button><button class="rep" id="report">Report</button></div>
   <div id="log" aria-live="polite"></div>
   <div id="typing"></div>
-  <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="বাতিল">✕</button></div>
-  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="ice" aria-label="আইসব্রেকার">✦</button><input id="in" placeholder="মেসেজ লেখো…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="send" id="send" aria-label="পাঠাও"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+  <div id="game" class="glass" hidden><div class="gh"><b>Tic-Tac-Toe</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
+  <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button id="vp">▶ Preview</button><button id="vc">Cancel</button><button class="go" id="vs">Send</button></div></div>
+  <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
+  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game">🎮</button><button class="ice" id="ice" aria-label="Icebreaker">✦</button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)">🎙</button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
 </div>
-
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let ws,mode='random',live=false,sel={me:null,want:null},replyTo=null,typeAt=0,typeT,msgs={},pickerEl=null;
-const Q=['তোমার প্রিয় খাবার কী?','শেষ কোন সিনেমা বা সিরিজ দেখেছ?','যদি এক দিনের জন্য অদৃশ্য হতে পারতে, কী করতে?','তোমার সবচেয়ে মজার স্মৃতি কোনটা?','সকালে চা না কফি?','কোন গানটা এখন বারবার শুনছ?','একটা সুপারপাওয়ার পেলে কোনটা নিতে?','তোমার স্বপ্নের ভ্রমণের জায়গা কোথায়?'];
+let ws,mode='random',live=false,sel={me:null,want:null,tags:[]},replyTo=null,typeAt=0,typeT,msgs={},pickerEl=null,timerSec=0,idleT,moodT,AC;
+const Q=['What is your favourite food?','Last series you binged?','If you could be invisible for a day, what would you do?','Funniest memory you have?','Tea or coffee?','Which song is on repeat right now?','Which superpower would you pick?','Dream travel destination?'];
+const TAGS=['Music','Movies','Gaming','Cricket','Books','Tech','Travel','Food'];
+const FX={none:'Normal',chipmunk:'Chipmunk',deep:'Deep',robot:'Robot',echo:'Echo'};
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 try{const t=localStorage.getItem('pv-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch{}
 $('#theme').onclick=()=>{const d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('pv-theme',d)}catch{}};
 
+const vv=window.visualViewport;
+function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');window.scrollTo(0,0);sc()}
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
+
 const show=id=>['home','wait','chat'].forEach(v=>$('#'+v).hidden=v!==id);
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
-const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('সংযোগ হচ্ছে… একটু পরে চেষ্টা করো।')};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('Connecting… try again in a moment.')};
 function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onmessage=e=>handle(JSON.parse(e.data));ws.onclose=()=>{if(live)endChat(false);setTimeout(connect,1500)}}
 
-function party(kind){
+function mood(m,ms){$('#ex').setAttribute('href','#ex-'+m);clearTimeout(moodT);if(ms)moodT=setTimeout(()=>$('#ex').setAttribute('href','#ex-none'),ms)}
+function active(){clearTimeout(idleT);if(live){if($('#ex').getAttribute('href')==='#ex-sleep')mood('none');idleT=setTimeout(()=>live&&mood('sleep'),45000)}}
+
+function party(kind,title,sub){
   const o=document.createElement('div');o.className='ov '+kind;
-  o.innerHTML='<svg><use href="#cat"/></svg><h3>'+(kind==='happy'?'দারুণ! পছন্দের কাউকে পেয়েছ':'অচেনা বন্ধু চলে গেছে')+'</h3><p style="opacity:.8;font-size:14px">'+(kind==='happy'?'এবার হাই বলো':'কোনো ব্যাপার না, নতুন কেউ অপেক্ষায়')+'</p>';
-  const set=kind==='happy'?['❤️','💖','✨','🎉']:['💧','💧','💧'];
-  for(let i=0;i<26;i++){const p=document.createElement('span');p.className='pt'+(kind==='happy'&&i%2?' up':'');p.textContent=set[i%set.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=(2+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.8+'s';o.append(p)}
-  document.body.append(o);vib(kind==='happy'?[40,60,40]:[120]);setTimeout(()=>o.remove(),2800);o.onclick=()=>o.remove();
+  o.innerHTML='<svg viewBox="0 0 120 112"><use href="#cat"/><use href="#ex-'+(kind==='sad'?'sad':'happy')+'"/></svg><h3></h3><p style="opacity:.8;font-size:14px"></p>';
+  o.querySelector('h3').textContent=title;o.querySelector('p').textContent=sub;
+  const set=kind==='sad'?['💧','💧','💧']:['❤️','💖','✨','🎉'];
+  for(let i=0;i<26;i++){const p=document.createElement('span');p.className='pt'+(kind!=='sad'&&i%2?' up':'');p.textContent=set[i%set.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=(2+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.8+'s';o.append(p)}
+  document.body.append(o);vib(kind==='sad'?[120]:[40,60,40]);setTimeout(()=>o.remove(),2800);o.onclick=()=>o.remove();
 }
 
-const log=$('#log'),sc=()=>log.scrollTop=log.scrollHeight;
-function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;log.append(d);sc()}
-function addMsg(id,text,who,reply){
-  const r=document.createElement('div');r.className='mrow '+who;
-  const b=document.createElement('div');b.className='bub';b.dataset.id=id;
-  if(reply){const q=document.createElement('div');q.className='quote';q.textContent=reply.text;b.append(q)}
-  b.append(document.createTextNode(text));
-  const rx=document.createElement('div');rx.className='rx';
-  r.append(b,rx);log.append(r);msgs[id]={text,who,r,rx,e:{}};sc();
-}
+const log=$('#log'),sc=()=>{log.scrollTop=log.scrollHeight};
+function sys(t,node){const d=document.createElement('div');d.className='sys';d.textContent=t;if(node)d.append(document.createElement('br'),node);log.append(d);sc()}
+function mk(id,who){const r=document.createElement('div');r.className='mrow '+who;const b=document.createElement('div');b.className='bub';b.dataset.id=id;const rx=document.createElement('div');rx.className='rx';r.append(b,rx);log.append(r);msgs[id]={who,r,b,rx,e:{}};sc();expire(id);return b}
+function addMsg(id,text,who,reply){const b=mk(id,who);if(reply){const q=document.createElement('div');q.className='quote';q.textContent=reply.text;b.append(q)}b.append(document.createTextNode(text));msgs[id].text=text}
+function expire(id){if(timerSec)setTimeout(()=>del(id),timerSec*1000)}
+function burst(el){for(let i=0;i<12;i++){const p=document.createElement('i');p.className='bp';const a=Math.random()*6.28,d=30+Math.random()*40;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.background=['#4f6bff','#ff5c93','#ffc766','#2fd39a'][i%4];el.append(p)}}
+function del(id){const m=msgs[id];if(!m||m.gone)return;m.gone=true;burst(m.r);m.r.classList.add('gone');setTimeout(()=>{m.r.replaceChildren();m.r.className='sys';m.r.textContent='Message deleted'},400)}
 function showEmoji(id,who,emoji){const m=msgs[id];if(!m)return;m.e[who]=emoji;m.rx.textContent='';Object.values(m.e).forEach(x=>{const s=document.createElement('span');s.textContent=x;m.rx.append(s)})}
 function closePicker(){if(pickerEl){pickerEl.remove();pickerEl=null}}
 function openPicker(id){
-  closePicker();const m=msgs[id];if(!m||!live)return;
+  closePicker();const m=msgs[id];if(!m||!live||m.gone)return;
   const p=document.createElement('div');p.className='picker glass';
   ['❤️','😂','😮','😢','👍'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=ev=>{ev.stopPropagation();out({t:'react',id,emoji:e});showEmoji(id,'me',e);vib(15);closePicker()};p.append(b)});
-  const rb=document.createElement('button');rb.textContent='↩';rb.setAttribute('aria-label','রিপ্লাই');rb.onclick=ev=>{ev.stopPropagation();setReply(id);closePicker()};p.append(rb);
+  if(m.text){const rb=document.createElement('button');rb.textContent='↩';rb.setAttribute('aria-label','Reply');rb.onclick=ev=>{ev.stopPropagation();setReply(id);closePicker()};p.append(rb)}
+  if(m.who==='me'){const d=document.createElement('button');d.textContent='🗑';d.setAttribute('aria-label','Delete');d.onclick=ev=>{ev.stopPropagation();out({t:'del',id});del(id);closePicker()};p.append(d)}
   m.r.append(p);pickerEl=p;vib(10);
 }
-function setReply(id){const m=msgs[id];if(!m)return;replyTo={id,text:m.text.slice(0,80)};$('#rt').textContent=m.text;$('#replybar').hidden=false;$('#in').focus()}
+function setReply(id){const m=msgs[id];if(!m||!m.text)return;replyTo={id,text:m.text.slice(0,80)};$('#rt').textContent=m.text;$('#replybar').hidden=false;$('#in').focus()}
 function clearReply(){replyTo=null;$('#replybar').hidden=true}
 $('#rx').onclick=clearReply;
 
 let sx=0,sy=0,sb=null,dx=0;
-log.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b&&!e.target.closest('.picker'))openPicker(b.dataset.id);else if(!e.target.closest('.picker'))closePicker()});
+log.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b&&!e.target.closest('.picker')&&!e.target.closest('.pl'))openPicker(b.dataset.id);else if(!e.target.closest('.picker'))closePicker()});
 log.addEventListener('touchstart',e=>{sb=e.target.closest('.bub');sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0},{passive:true});
 log.addEventListener('touchmove',e=>{if(!sb)return;dx=e.touches[0].clientX-sx;if(Math.abs(e.touches[0].clientY-sy)>30)return;if(dx>0)sb.style.transform='translateX('+Math.min(dx,70)+'px)'},{passive:true});
 log.addEventListener('touchend',()=>{if(!sb)return;sb.style.transform='';if(dx>55){setReply(sb.dataset.id);vib(20)}sb=null;dx=0});
 
 function endChat(sad){
-  live=false;$('#in').disabled=true;$('#send').disabled=true;$('#typing').textContent='';closePicker();clearReply();
-  sys(sad?'অচেনা বন্ধু চ্যাট ছেড়ে চলে গেছে।':'সংযোগ বিচ্ছিন্ন হয়েছে।');$('#next').textContent=mode==='random'?'নতুন চ্যাট':'হোম';
-  if(sad)party('sad');
+  live=false;gReset();$('#in').disabled=true;$('#send').disabled=true;$('#mic').disabled=true;$('#typing').textContent='';closePicker();clearReply();closeRec();clearTimeout(idleT);
+  sys(sad?'Your chat partner left the conversation.':'Connection lost.');$('#next').textContent=mode==='random'?'New chat':'Home';
+  if(sad){mood('sad');party('sad','They’re gone','No worries, someone new is waiting.')}
 }
+
+/* voice */
+const b64ab=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+async function playFx(ab,fx,done){
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();
+  const buf=await AC.decodeAudioData(ab.slice(0)),src=AC.createBufferSource();src.buffer=buf;
+  src.playbackRate.value={chipmunk:1.55,deep:.72}[fx]||1;let n=src;
+  if(fx==='robot'){const g=AC.createGain();g.gain.value=0;const o=AC.createOscillator();o.frequency.value=55;o.connect(g.gain);o.start();src.connect(g);n=g;src.onended=()=>o.stop()}
+  if(fx==='echo'){const d=AC.createDelay();d.delayTime.value=.28;const f=AC.createGain();f.gain.value=.45;d.connect(f);f.connect(d);n.connect(d);d.connect(AC.destination)}
+  n.connect(AC.destination);const end=()=>done&&done();src.addEventListener('ended',end);src.start();
+}
+function addVoice(id,ab,fx,dur,who){
+  const b=mk(id,who),v=document.createElement('div');v.className='voice';
+  const pl=document.createElement('button');pl.className='pl';pl.textContent='▶';pl.setAttribute('aria-label','Play voice message');
+  const w=document.createElement('div');w.className='wave';for(let i=0;i<18;i++){const x=document.createElement('i');x.style.height=(6+Math.abs(Math.sin(i*1.7+dur))*16)+'px';w.append(x)}
+  const sm=document.createElement('small');sm.textContent=Math.round(dur)+'s'+(fx!=='none'?' · '+FX[fx]:'');
+  pl.onclick=async e=>{e.stopPropagation();pl.textContent='…';try{await playFx(ab,fx,()=>pl.textContent='▶');pl.textContent='❚❚'}catch{pl.textContent='▶';toast('Could not play this audio.')}};
+  v.append(pl,w,sm);b.append(v);msgs[id].voice=true;
+}
+let rec,chunks=[],vBlob,vFx='none',vDur=0,recT0=0,recI,vAb;
+function closeRec(){try{rec&&rec.state==='recording'&&rec.stop()}catch{}clearInterval(recI);$('#vrec').hidden=true;$('#fxs').hidden=false;vBlob=null}
+$('#mic').onclick=async()=>{
+  if(!live)return;if($('#vrec').hidden===false)return;
+  if(!window.MediaRecorder||!navigator.mediaDevices)return toast('Voice messages aren’t supported on this browser.');
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
+    rec=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:20000});chunks=[];
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recI);vDur=(Date.now()-recT0)/1000;vBlob=new Blob(chunks,{type:rec.mimeType});vAb=await vBlob.arrayBuffer();$('#fxs').hidden=false;$('#vt').textContent=Math.round(vDur)+'s recorded';$('#vp').hidden=false;$('#vs').hidden=false;$('#vc').textContent='Discard'};
+    rec.start();recT0=Date.now();$('#vrec').hidden=false;$('#fxs').hidden=true;$('#vp').hidden=true;$('#vs').hidden=true;$('#vc').textContent='Stop';
+    recI=setInterval(()=>{const s=(Date.now()-recT0)/1000;$('#vt').innerHTML='<span class="recdot"></span>'+s.toFixed(0)+'s / 30s';if(s>=30)rec.stop()},250);
+    setFx('none');
+  }catch{toast('Allow microphone access to send voice messages.')}
+};
+$('#fxs').innerHTML=Object.entries(FX).map(([k,v])=>'<button data-k="'+k+'" aria-pressed="false">'+v+'</button>').join('');
+function setFx(k){vFx=k;$$('#fxs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+$('#fxs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFx(b.dataset.k);if(vAb)playFx(vAb,vFx).catch(()=>{})};
+$('#vp').onclick=()=>vAb&&playFx(vAb,vFx).catch(()=>toast('Could not play this audio.'));
+$('#vc').onclick=()=>{if(rec&&rec.state==='recording'){rec.onstop=()=>{rec.stream&&rec.stream.getTracks().forEach(t=>t.stop())};rec.stop();clearInterval(recI);$('#vrec').hidden=true}else closeRec();vAb=null};
+$('#vs').onclick=async()=>{
+  if(!vBlob||!live)return;if(vBlob.size>150000)return toast('That recording is too long.');
+  const id=rid(),data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(vBlob)});
+  addVoice(id,vAb,vFx,vDur,'me');out({t:'voice',id,data,mime:vBlob.type,fx:vFx,dur:vDur});closeRec();vAb=null;active();
+};
+
+/* tic-tac-toe */
+let G=null;const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function gDraw(status,btns,win){$('#game').hidden=false;$('#gs').textContent=status;$('#gb').innerHTML=Array.from({length:9},(_,i)=>{const v=G&&G.b[i]||'';return'<button data-i="'+i+'" class="'+v.toLowerCase()+(win&&win.includes(i)?' w':'')+'">'+v+'</button>'}).join('');$('#ga').innerHTML=btns||''}
+function gReset(){G=null;$('#game').hidden=true}
+function gNew(my){G={on:false,my,turn:'X',b:Array(9).fill(''),over:false}}
+function gStatus(){if(G.over)return;gDraw(G.turn===G.my?'Your turn ('+G.my+')':'Their turn',' ')}
+function gPlace(i,sym){G.b[i]=sym;const w=LN.find(l=>l.every(k=>G.b[k]===sym));
+  if(w){G.over=true;gDraw(sym===G.my?'You win! 🎉':'They win','<button id="ga1">Play again</button>',w);vib(sym===G.my?[40,60,40]:80);return}
+  if(G.b.every(Boolean)){G.over=true;gDraw('It’s a draw','<button id="ga1">Play again</button>');return}
+  G.turn=sym==='X'?'O':'X';gStatus()}
+$('#gm').onclick=()=>{if(!live)return;if(G){$('#game').hidden=!$('#game').hidden;return}gNew('X');out({t:'g',d:{a:'invite'}});gDraw('Waiting for them to accept…',' ')};
+$('#gx').onclick=()=>{if(G)out({t:'g',d:{a:'quit'}});gReset()};
+$('#gb').onclick=e=>{const b=e.target.closest('button');if(!b||!G||!G.on||G.over||G.turn!==G.my)return;const i=+b.dataset.i;if(G.b[i])return;gPlace(i,G.my);out({t:'g',d:{a:'move',i}});vib(8)};
+$('#ga').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='gy'){G.on=true;out({t:'g',d:{a:'accept'}});gStatus()}
+  else if(b.id==='gn'){out({t:'g',d:{a:'decline'}});gReset()}
+  else if(b.id==='ga1'){gNew('X');out({t:'g',d:{a:'invite'}});gDraw('Waiting for them to accept…',' ')}};
+function gRecv(d){
+  if(d.a==='invite'){gNew('O');G.pending=true;gDraw('They invited you to play!','<button id="gy">Play</button><button id="gn">No thanks</button>');vib(25)}
+  else if(d.a==='accept'&&G){G.on=true;gStatus()}
+  else if(d.a==='decline'){toast('They declined the game.');gReset()}
+  else if(d.a==='move'&&G&&G.on&&!G.over&&!G.b[d.i]&&G.turn!==G.my){gPlace(d.i,G.turn)}
+  else if(d.a==='quit'){toast('They closed the game.');gReset()}}
 
 function handle(m){
   switch(m.t){
-    case 'online':$$('#onH,#onW,#onC').forEach(e=>e.textContent=m.n.toLocaleString('bn-BD'));break;
-    case 'searching':$('#wt').textContent='কাউকে খুঁজছি…';$('#cw').hidden=true;$('#wd').hidden=false;show('wait');break;
-    case 'code':$('#wt').textContent='বন্ধুর জন্য অপেক্ষা করছি';$('#wd').hidden=false;$('#cs').textContent=m.code.slice(0,3)+'-'+m.code.slice(3);$('#cw').hidden=false;show('wait');break;
+    case 'online':$$('.on').forEach(e=>e.textContent=m.n.toLocaleString());break;
+    case 'searching':$('#wt').textContent='Looking for someone…';$('#cw').hidden=true;$('#wd').hidden=false;show('wait');break;
+    case 'code':$('#wt').textContent=m.wait?'Waiting for the other person':'Waiting for your friend';$('#cn').textContent=m.wait?'Ask them to enter this same code. It stays valid for 15 minutes.':'Send this code to one person. It works once and expires in 15 minutes.';$('#cs').textContent=m.code.slice(0,3)+'-'+m.code.slice(3);$('#cw').hidden=false;show('wait');break;
     case 'matched':
-      mode=m.mode;live=true;msgs={};log.textContent='';clearReply();$('#in').disabled=false;$('#send').disabled=false;
-      $('#who').textContent=mode==='private'?'প্রাইভেট রুম':'অচেনা বন্ধু';$('#next').textContent=mode==='private'?'ছাড়ো':'Next';
-      sys(mode==='private'?'সংযুক্ত! হাই বলো।':m.tier===0?'তোমার দেশের কারও সাথে সংযুক্ত। হাই বলো!':m.tier===1?'কাছের কোনো দেশের কারও সাথে সংযুক্ত। হাই বলো!':'অন্য দেশের কারও সাথে সংযুক্ত। হাই বলো!');
-      show('chat');if(m.met)party('happy');else vib(25);$('#in').focus();break;
-    case 'msg':addMsg(m.id,m.text,'them',m.reply);$('#typing').textContent='';vib(12);break;
-    case 'react':showEmoji(m.id,'them',m.emoji);break;
-    case 'typing':$('#typing').textContent='লিখছে…';clearTimeout(typeT);typeT=setTimeout(()=>$('#typing').textContent='',2000);break;
+      mode=m.mode;live=true;msgs={};gReset();log.textContent='';clearReply();timerSec=0;$('#tm').textContent='⏱ Off';closeRec();
+      ['#in','#send','#mic'].forEach(s=>$(s).disabled=false);$('#fr').textContent='♡';mood('none');
+      $('#who').textContent=mode==='private'?'Private room':'Stranger';$('#next').textContent=mode==='private'?'Leave':'Next';
+      sys(mode==='private'?'Connected. Say hi!':m.tier===0?'Connected with someone from your country. Say hi!':m.tier===1?'Connected with someone from a nearby country. Say hi!':'Connected with someone from another country. Say hi!');
+      show('chat');if(m.met)party('happy','You got who you wanted','Say hi!');else vib(25);fit();$('#in').focus();active();break;
+    case 'msg':addMsg(m.id,m.text,'them',m.reply);$('#typing').textContent='';vib(12);out({t:'seen',id:m.id});active();break;
+    case 'voice':addVoice(m.id,b64ab(m.data),m.fx,m.dur,'them');vib(12);out({t:'seen',id:m.id});active();break;
+    case 'seen':{$$('.seen').forEach(e=>e.remove());const x=msgs[m.id];if(x&&x.who==='me'){const s=document.createElement('div');s.className='seen';s.textContent='Seen';x.r.append(s);mood('happy',1800)}break}
+    case 'react':showEmoji(m.id,'them',m.emoji);mood('happy',2000);break;
+    case 'del':del(m.id);break;
+    case 'timer':timerSec=m.sec;$('#tm').textContent='⏱ '+(m.sec?m.sec+'s':'Off');sys(m.sec?'Messages now vanish after '+m.sec+' seconds.':'Disappearing messages are off.');break;
+    case 'g':gRecv(m.d);break;
+    case 'typing':$('#typing').textContent='typing…';clearTimeout(typeT);typeT=setTimeout(()=>$('#typing').textContent='',2000);break;
+    case 'blocked':{const x=msgs[m.id];if(x){x.r.remove();delete msgs[m.id]}toast(m.why==='abuse'?'Please keep it respectful.':m.why==='number'?'Phone numbers can’t be shared.':m.why==='link'?'Links can’t be shared.':'Social media handles can’t be shared.');break}
+    case 'friendwait':toast('Waiting for them to agree…');$('#fr').textContent='♥';break;
+    case 'friendask':sys('They’d like to stay in touch. Tap ♡ to accept.');vib(30);break;
+    case 'friend':{$('#fr').textContent='♥';const code=m.code.slice(0,3)+'-'+m.code.slice(3),c=document.createElement('span');c.className='frcode';c.textContent=code;
+      const cp=document.createElement('button');cp.className='copy';cp.textContent='Copy';cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.code);toast('Copied')}catch{}};c.append(cp);
+      sys('You’re now friends! Use this code under “Join with a code” on the home screen to talk to each other again.',c);party('happy','You’re friends now','Save your code.');break}
     case 'ended':endChat(true);break;
-    case 'slow':toast('একটু ধীরে পাঠাও।');break;
-    case 'reported':toast('রিপোর্ট হয়েছে। ধন্যবাদ।');break;
+    case 'slow':toast('Slow down a little.');break;
+    case 'reported':toast('Reported. Thank you.');break;
     case 'error':toast(m.m);show('home');break;
   }
 }
 
-function sync(){const ok=$('#ok').checked&&sel.me&&sel.want;$('#random').disabled=!ok;$('#priv').disabled=!$('#ok').checked}
+function sync(){$('#random').disabled=!($('#ok').checked&&sel.me&&sel.want);$('#priv').disabled=!$('#ok').checked}
 ['me','want'].forEach(k=>$('#'+k).onclick=e=>{const b=e.target.closest('button');if(!b)return;sel[k]=b.dataset.v;$$('#'+k+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));vib(8);sync()});
+$('#tags').innerHTML=TAGS.map(t=>'<button aria-pressed="false">'+t+'</button>').join('');
+$('#tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent,i=sel.tags.indexOf(t);if(i>=0)sel.tags.splice(i,1);else if(sel.tags.length<3)sel.tags.push(t);else return toast('Pick up to 3.');b.setAttribute('aria-pressed',sel.tags.includes(t))};
 $('#ok').onchange=sync;
-$('#random').onclick=()=>{mode='random';out({t:'random',me:sel.me,want:sel.want})};
+const startRandom=()=>out({t:'random',me:sel.me,want:sel.want,tags:sel.tags});
+$('#random').onclick=()=>{mode='random';startRandom()};
 $('#priv').onclick=()=>{$('#panel').hidden=!$('#panel').hidden};
 $('#create').onclick=()=>{mode='private';out({t:'create'})};
-const join=()=>{const c=$('#code').value.trim();if(c.length<6)return toast('৬ অক্ষরের কোড লেখো।');mode='private';out({t:'join',code:c})};
+const join=()=>{const c=$('#code').value.trim();if(c.length<6)return toast('Enter the 6-character code.');mode='private';out({t:'join',code:c})};
 $('#join').onclick=join;$('#code').onkeydown=e=>{if(e.key==='Enter')join()};
 $('#cancel').onclick=()=>{out({t:'leave'});show('home')};
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cs').textContent.replace('-',''));toast('কোড কপি হয়েছে')}catch{toast('কোডটা নিজে কপি করো।')}};
-$('#next').onclick=()=>{if(mode==='random')out({t:'random',me:sel.me,want:sel.want});else{out({t:'leave'});show('home')}};
-$('#report').onclick=()=>{if(live&&confirm('এই ব্যক্তিকে রিপোর্ট করে চ্যাট শেষ করবে?')){out({t:'report'});live=false;$('#in').disabled=true;$('#send').disabled=true;sys('তুমি রিপোর্ট করেছ।');$('#next').textContent=mode==='random'?'নতুন চ্যাট':'হোম'}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cs').textContent.replace('-',''));toast('Code copied')}catch{toast('Select and copy the code.')}};
+$('#next').onclick=()=>{if(mode==='random')startRandom();else{out({t:'leave'});show('home')}};
+$('#fr').onclick=()=>live&&out({t:'friend'});
+$('#tm').onclick=()=>{if(!live)return;timerSec=timerSec===0?15:timerSec===15?60:0;out({t:'timer',sec:timerSec});$('#tm').textContent='⏱ '+(timerSec?timerSec+'s':'Off');sys(timerSec?'Messages now vanish after '+timerSec+' seconds.':'Disappearing messages are off.')};
+$('#report').onclick=()=>{if(live&&confirm('Report this person and end the chat?')){out({t:'report'});live=false;['#in','#send','#mic'].forEach(s=>$(s).disabled=true);sys('You reported this chat.');$('#next').textContent=mode==='random'?'New chat':'Home'}};
 $('#ice').onclick=()=>{$('#in').value=Q[Math.floor(Math.random()*Q.length)];$('#in').focus()};
-function sendMsg(){const t=$('#in').value.trim();if(!t||!live)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);addMsg(id,t,'me',replyTo);out({t:'msg',id,text:t,reply:replyTo});$('#in').value='';clearReply();$('#in').focus()}
+function sendMsg(){const t=$('#in').value.trim();if(!t||!live)return;const id=rid();addMsg(id,t,'me',replyTo);out({t:'msg',id,text:t,reply:replyTo});$('#in').value='';clearReply();$('#in').focus();active()}
 $('#send').onclick=sendMsg;
 $('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}};
 $('#in').oninput=()=>{if(live&&Date.now()-typeAt>1500){typeAt=Date.now();out({t:'typing'})}};
-connect();
+$('#in').onfocus=()=>setTimeout(()=>{fit();sc()},300);
+fit();connect();
 </script>
 </body>
 </html>
