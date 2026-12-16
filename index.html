@@ -129,7 +129,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 .fxrow button[aria-pressed=true]{border-color:var(--green);background:rgba(47,211,154,.18)}
 .vact{display:flex;gap:8px;align-items:center}.vact .t{flex:1;font-variant-numeric:tabular-nums;font-size:14px}
 .vact button{padding:8px 14px;border-radius:14px;font-weight:700;font-size:13px;background:var(--card);border:1px solid var(--line)}
-.vact .go{background:var(--green);color:#06261c;border:0}
+.vact .stp{background:#ff4d6d;color:#fff;border:0}.vact .go{background:var(--green);color:#06261c;border:0}
 .recdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:ping 1s infinite}
 .bp{position:absolute;width:8px;height:8px;border-radius:50%;left:50%;top:50%;background:var(--pink);animation:bp .5s forwards}
 @keyframes bp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -212,7 +212,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
   <div id="log" aria-live="polite"></div>
   <div id="typing"></div>
   <div id="game" class="glass" hidden><div class="gh"><b>Tic-Tac-Toe</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
-  <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button id="vp">▶ Preview</button><button id="vc">Cancel</button><button class="go" id="vs">Send</button></div></div>
+  <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button class="stp" id="vstop">■ Stop</button><button id="vp" hidden>▶ Preview</button><button id="vc">Discard</button><button class="go" id="vs" hidden>Send</button></div></div>
   <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
   <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game">🎮</button><button class="ice" id="ice" aria-label="Icebreaker">✦</button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)">🎙</button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
@@ -284,48 +284,69 @@ function endChat(sad){
 }
 
 /* voice */
-const b64ab=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
-async function playFx(ab,fx,done){
-  AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();
+const b64ab=b=>Uint8Array.from(atob(b),ch=>ch.charCodeAt(0)).buffer;
+let cur=null;
+function stopAudio(){const h=cur;cur=null;if(h){try{h.src.stop()}catch{}try{h.o&&h.o.stop()}catch{}h.nodes.forEach(x=>{try{x.disconnect()}catch{}});h.reset&&h.reset()}if(AC&&AC.state==='suspended')AC.resume()}
+async function playFx(ab,fx,btn,reset){
+  stopAudio();AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();
   const buf=await AC.decodeAudioData(ab.slice(0)),src=AC.createBufferSource();src.buffer=buf;
-  src.playbackRate.value={chipmunk:1.55,deep:.72}[fx]||1;let n=src;
-  if(fx==='robot'){const g=AC.createGain();g.gain.value=0;const o=AC.createOscillator();o.frequency.value=55;o.connect(g.gain);o.start();src.connect(g);n=g;src.onended=()=>o.stop()}
-  if(fx==='echo'){const d=AC.createDelay();d.delayTime.value=.28;const f=AC.createGain();f.gain.value=.45;d.connect(f);f.connect(d);n.connect(d);d.connect(AC.destination)}
-  n.connect(AC.destination);const end=()=>done&&done();src.addEventListener('ended',end);src.start();
+  src.playbackRate.value={chipmunk:1.55,deep:.72}[fx]||1;let n=src,o=null;const nodes=[src];
+  if(fx==='robot'){const g=AC.createGain();g.gain.value=0;o=AC.createOscillator();o.frequency.value=55;o.connect(g.gain);o.start();src.connect(g);n=g;nodes.push(g)}
+  if(fx==='echo'){const d=AC.createDelay(),f=AC.createGain();d.delayTime.value=.28;f.gain.value=.45;d.connect(f);f.connect(d);n.connect(d);d.connect(AC.destination);nodes.push(d,f)}
+  n.connect(AC.destination);
+  const h={src,o,btn,reset,nodes};cur=h;
+  src.onended=()=>{if(cur===h)cur=null;try{o&&o.stop()}catch{}reset&&reset()};
+  src.start();
+}
+function bindPlay(btn,getAb,getFx,lab){
+  btn.onclick=async e=>{if(e&&e.stopPropagation)e.stopPropagation();
+    if(cur&&cur.btn===btn){if(AC.state==='running'){await AC.suspend();btn.textContent=lab.resume}else{await AC.resume();btn.textContent=lab.pause}return}
+    const ab=getAb();if(!ab)return;btn.textContent='…';
+    try{await playFx(ab,getFx(),btn,()=>{btn.textContent=lab.play});btn.textContent=lab.pause}catch{btn.textContent=lab.play;toast('Could not play this audio.')}};
 }
 function addVoice(id,ab,fx,dur,who){
   const b=mk(id,who),v=document.createElement('div');v.className='voice';
-  const pl=document.createElement('button');pl.className='pl';pl.textContent='▶';pl.setAttribute('aria-label','Play voice message');
+  const pl=document.createElement('button');pl.className='pl';pl.textContent='▶';pl.setAttribute('aria-label','Play or pause voice message');
   const w=document.createElement('div');w.className='wave';for(let i=0;i<18;i++){const x=document.createElement('i');x.style.height=(6+Math.abs(Math.sin(i*1.7+dur))*16)+'px';w.append(x)}
   const sm=document.createElement('small');sm.textContent=Math.round(dur)+'s'+(fx!=='none'?' · '+FX[fx]:'');
-  pl.onclick=async e=>{e.stopPropagation();pl.textContent='…';try{await playFx(ab,fx,()=>pl.textContent='▶');pl.textContent='❚❚'}catch{pl.textContent='▶';toast('Could not play this audio.')}};
+  bindPlay(pl,()=>ab,()=>fx,{play:'▶',pause:'❚❚',resume:'▶'});
   v.append(pl,w,sm);b.append(v);msgs[id].voice=true;
 }
-let rec,chunks=[],vBlob,vFx='none',vDur=0,recT0=0,recI,vAb;
-function closeRec(){try{rec&&rec.state==='recording'&&rec.stop()}catch{}clearInterval(recI);$('#vrec').hidden=true;$('#fxs').hidden=false;vBlob=null}
+let rec,chunks=[],vBlob,vFx='none',vDur=0,recT0=0,recI,vAb,vStream;
+function setRecUI(s){$('#vrec').hidden=s==='off';$('#fxs').hidden=s!=='review';$('#vstop').hidden=s!=='rec';$('#vp').hidden=s!=='review';$('#vs').hidden=s!=='review'}
+function killRec(){clearInterval(recI);if(rec&&rec.state!=='inactive'){rec.discard=true;try{rec.stop()}catch{}}if(vStream){vStream.getTracks().forEach(t=>t.stop());vStream=null}}
+function closeRec(){killRec();stopAudio();vBlob=null;vAb=null;$('#vp').textContent='▶ Preview';setRecUI('off')}
+function setFx(k){vFx=k;$$('#fxs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+$('#fxs').innerHTML=Object.entries(FX).map(([k,v])=>'<button data-k="'+k+'" aria-pressed="false">'+v+'</button>').join('');
 $('#mic').onclick=async()=>{
-  if(!live)return;if($('#vrec').hidden===false)return;
+  if(!live)return;
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!$('#vrec').hidden)return;
   if(!window.MediaRecorder||!navigator.mediaDevices)return toast('Voice messages aren’t supported on this browser.');
   try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});vStream=st;
     const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
-    rec=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:20000});chunks=[];
-    rec.ondataavailable=e=>chunks.push(e.data);
-    rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recI);vDur=(Date.now()-recT0)/1000;vBlob=new Blob(chunks,{type:rec.mimeType});vAb=await vBlob.arrayBuffer();$('#fxs').hidden=false;$('#vt').textContent=Math.round(vDur)+'s recorded';$('#vp').hidden=false;$('#vs').hidden=false;$('#vc').textContent='Discard'};
-    rec.start();recT0=Date.now();$('#vrec').hidden=false;$('#fxs').hidden=true;$('#vp').hidden=true;$('#vs').hidden=true;$('#vc').textContent='Stop';
-    recI=setInterval(()=>{const s=(Date.now()-recT0)/1000;$('#vt').innerHTML='<span class="recdot"></span>'+s.toFixed(0)+'s / 30s';if(s>=30)rec.stop()},250);
-    setFx('none');
+    rec=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:20000});rec.discard=false;chunks=[];const r=rec;
+    r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    r.onstop=async()=>{
+      clearInterval(recI);if(vStream){vStream.getTracks().forEach(t=>t.stop());vStream=null}
+      if(r.discard)return;
+      vDur=(Date.now()-recT0)/1000;vBlob=new Blob(chunks,{type:r.mimeType||mt||'audio/webm'});vAb=await vBlob.arrayBuffer();
+      if(vDur<.8){toast('Too short. Hold on a little longer.');closeRec();return}
+      $('#vt').textContent=Math.round(vDur)+'s recorded';$('#vp').textContent='▶ Preview';setFx('none');setRecUI('review');
+    };
+    r.start();recT0=Date.now();setRecUI('rec');$('#vt').innerHTML='<span class="recdot"></span>0s / 30s';
+    recI=setInterval(()=>{const s=(Date.now()-recT0)/1000;$('#vt').innerHTML='<span class="recdot"></span>'+s.toFixed(0)+'s / 30s';if(s>=30&&r.state==='recording')r.stop()},250);
   }catch{toast('Allow microphone access to send voice messages.')}
 };
-$('#fxs').innerHTML=Object.entries(FX).map(([k,v])=>'<button data-k="'+k+'" aria-pressed="false">'+v+'</button>').join('');
-function setFx(k){vFx=k;$$('#fxs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
-$('#fxs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFx(b.dataset.k);if(vAb)playFx(vAb,vFx).catch(()=>{})};
-$('#vp').onclick=()=>vAb&&playFx(vAb,vFx).catch(()=>toast('Could not play this audio.'));
-$('#vc').onclick=()=>{if(rec&&rec.state==='recording'){rec.onstop=()=>{rec.stream&&rec.stream.getTracks().forEach(t=>t.stop())};rec.stop();clearInterval(recI);$('#vrec').hidden=true}else closeRec();vAb=null};
+$('#vstop').onclick=()=>{if(rec&&rec.state==='recording')rec.stop()};
+$('#vc').onclick=closeRec;
+bindPlay($('#vp'),()=>vAb,()=>vFx,{play:'▶ Preview',pause:'⏸ Pause',resume:'▶ Resume'});
+$('#fxs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFx(b.dataset.k);stopAudio();$('#vp').click()};
 $('#vs').onclick=async()=>{
-  if(!vBlob||!live)return;if(vBlob.size>150000)return toast('That recording is too long.');
-  const id=rid(),data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(vBlob)});
-  addVoice(id,vAb,vFx,vDur,'me');out({t:'voice',id,data,mime:vBlob.type,fx:vFx,dur:vDur});closeRec();vAb=null;active();
+  if(!vBlob||!live)return;stopAudio();if(vBlob.size>150000)return toast('That recording is too long.');
+  const id=rid(),blob=vBlob,ab=vAb,fx=vFx,dur=vDur,data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
+  addVoice(id,ab,fx,dur,'me');out({t:'voice',id,data,mime:blob.type,fx,dur});closeRec();active();
 };
 
 /* tic-tac-toe */
