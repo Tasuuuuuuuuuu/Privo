@@ -6,7 +6,7 @@ if (process.env.DATABASE_URL) {
   try { const { Pool } = require('pg'); pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false }, max: 2 }); pool.on('error', () => {}); }
   catch (e) { console.log('pg unavailable:', e.message); }
 }
-const D = { hours: {}, words: {}, uniq: {}, reports: [], bans: {} };
+const D = { hours: {}, words: {}, uniq: {}, reports: [], bans: {}, feedback: [] };
 const dirty = new Set();
 const hk = () => new Date().toISOString().slice(0, 13), dk = () => new Date().toISOString().slice(0, 10);
 
@@ -17,17 +17,17 @@ async function load() {
       for (const { k, v } of (await pool.query('select k, v from kv')).rows) {
         const id = k.slice(k.indexOf(':') + 1);
         if (k.startsWith('hours:')) D.hours[id] = v; else if (k.startsWith('words:')) D.words[id] = v;
-        else if (k.startsWith('uniq:')) D.uniq[id] = new Set(v); else if (k === 'reports') D.reports = v; else if (k === 'bans') D.bans = v;
+        else if (k.startsWith('uniq:')) D.uniq[id] = new Set(v); else if (k === 'reports') D.reports = v; else if (k === 'feedback') D.feedback = v; else if (k === 'bans') D.bans = v;
       }
       console.log('stats: loaded from Postgres');
     } else if (fs.existsSync(FILE)) {
       const j = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-      D.hours = j.hours || {}; D.words = j.words || {}; D.reports = j.reports || []; D.bans = j.bans || {};
+      D.hours = j.hours || {}; D.words = j.words || {}; D.reports = j.reports || []; D.bans = j.bans || {}; D.feedback = j.feedback || [];
       for (const [d, a] of Object.entries(j.uniq || {})) D.uniq[d] = new Set(a);
     }
   } catch (e) { console.log('stats load error:', e.message); }
 }
-const valueOf = k => k.startsWith('hours:') ? D.hours[k.slice(6)] : k.startsWith('words:') ? D.words[k.slice(6)] : k.startsWith('uniq:') ? [...(D.uniq[k.slice(5)] || [])] : k === 'reports' ? D.reports : D.bans;
+const valueOf = k => k.startsWith('hours:') ? D.hours[k.slice(6)] : k.startsWith('words:') ? D.words[k.slice(6)] : k.startsWith('uniq:') ? [...(D.uniq[k.slice(5)] || [])] : k === 'reports' ? D.reports : k === 'feedback' ? D.feedback : D.bans;
 async function flush() {
   if (!dirty.size) return;
   if (pool) {
@@ -36,7 +36,7 @@ async function flush() {
   } else {
     dirty.clear();
     const uniq = {}; for (const [d, s] of Object.entries(D.uniq)) uniq[d] = [...s];
-    fs.writeFileSync(FILE, JSON.stringify({ hours: D.hours, words: D.words, uniq, reports: D.reports, bans: D.bans }));
+    fs.writeFileSync(FILE, JSON.stringify({ hours: D.hours, words: D.words, uniq, reports: D.reports, bans: D.bans, feedback: D.feedback }));
   }
 }
 
@@ -52,6 +52,7 @@ function words(text) {
   dirty.add('words:' + d);
 }
 function addReport(r) { D.reports.push(r); if (D.reports.length > 200) D.reports.shift(); dirty.add('reports'); }
+function addFeedback(f) { D.feedback.push(f); if (D.feedback.length > 200) D.feedback.shift(); dirty.add('feedback'); }
 function isBanned(h) { const e = D.bans[h]; if (e === undefined) return false; if (e !== 0 && e < Date.now()) { delete D.bans[h]; dirty.add('bans'); return false; } return true; }
 function ban(h, until) { D.bans[h] = until; dirty.add('bans'); }
 function unban(h) { delete D.bans[h]; dirty.add('bans'); }
@@ -77,7 +78,7 @@ function summary(a) {
   const t = a.t;
   return { peak_concurrent: a.pk, connections: t.conn || 0, unique_visitors: a.uniq, chats_started: (t.matches || 0) + (t.private || 0), random_chats: t.matches || 0, private_rooms: t.private || 0,
     messages: t.msgs || 0, voice_messages: t.voice || 0, reactions: t.react || 0, avg_chat_length_sec: t.chats ? Math.round(t.secs / t.chats) : 0,
-    reports: t.reports || 0, blocked_messages: sumP(t, 'blk.'), friends_made: t.friends || 0, games_started: t.games || 0 };
+    reports: t.reports || 0, blocked_messages: sumP(t, 'blk.'), friends_made: t.friends || 0, blocks: t.blocks || 0, women_friendly_sessions: t.wf || 0, games_started: t.games || 0 };
 }
 
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -97,7 +98,7 @@ function admin(req, res, url, live) {
   if (url === '/admin/unban' && okh) { unban(h); return back(); }
   const all = RANGES.map(([d, l]) => ({ d, l, a: agg(d) }));
   if (url === '/admin/export.json') {
-    const out = { generated_at: new Date().toISOString(), note: 'Hours are UTC. Counters: conn, msgs, voice, matches, private, g.<gender>, w.<wanted>, cc.<country>, tag.<tag>, blk.<reason>, fx.<effect>, tier0-2, met, asked, reports, friends, games, peak.', summary: Object.fromEntries(all.map(x => [x.l, summary(x.a)])), hourly: D.hours, daily_top_words: D.words, daily_unique_visitors: Object.fromEntries(Object.entries(D.uniq).map(([d, s]) => [d, s.size])), reports: D.reports, bans: D.bans };
+    const out = { generated_at: new Date().toISOString(), note: 'Hours are UTC. Counters: conn, msgs, voice, matches, private, g.<gender>, w.<wanted>, cc.<country>, tag.<tag>, blk.<reason>, fx.<effect>, tier0-2, met, asked, reports, friends, games, peak.', summary: Object.fromEntries(all.map(x => [x.l, summary(x.a)])), hourly: D.hours, daily_top_words: D.words, daily_unique_visitors: Object.fromEntries(Object.entries(D.uniq).map(([d, s]) => [d, s.size])), reports: D.reports, feedback: D.feedback, bans: D.bans };
     res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename="privo-data.json"' }); return res.end(JSON.stringify(out, null, 1));
   }
   if (url === '/admin/export.csv') {
@@ -107,7 +108,7 @@ function admin(req, res, url, live) {
   }
   const rg = Number(q.get('range')) || 7, sel = all.find(x => x.d === rg) || all[2], a = sel.a, t = a.t, S = summary(a);
   const pill = all.map(x => `<a class="p${x.d === sel.d ? ' on' : ''}" href="/admin?key=${k}&range=${x.d}">${x.l}</a>`).join('');
-  const metrics = [['Peak users at once', 'peak_concurrent'], ['Connections', 'connections'], ['Unique visitors', 'unique_visitors'], ['Chats started', 'chats_started'], ['Messages', 'messages'], ['Voice messages', 'voice_messages'], ['Reactions', 'reactions'], ['Avg chat length', 'avg_chat_length_sec', dur], ['Reports', 'reports'], ['Blocked messages', 'blocked_messages'], ['Friends made', 'friends_made'], ['Games started', 'games_started']];
+  const metrics = [['Peak users at once', 'peak_concurrent'], ['Connections', 'connections'], ['Unique visitors', 'unique_visitors'], ['Chats started', 'chats_started'], ['Messages', 'messages'], ['Voice messages', 'voice_messages'], ['Reactions', 'reactions'], ['Avg chat length', 'avg_chat_length_sec', dur], ['Reports', 'reports'], ['Blocked messages', 'blocked_messages'], ['Friends made', 'friends_made'], ['Blocks', 'blocks'], ['Women-friendly sessions', 'women_friendly_sessions'], ['Games started', 'games_started']];
   const table = `<div class=sc><table><tr><th></th>${all.map(x => `<th>${x.l}</th>`).join('')}</tr>${metrics.map(([n, f, fm]) => `<tr><td>${n}</td>${all.map(x => `<td>${(fm || num)(summary(x.a)[f])}</td>`).join('')}</tr>`).join('')}</table></div>`;
   const busy = a.hod.map((x, i) => [hl(i), x.c]).sort((x, y) => y[1] - x[1]).slice(0, 3).filter(x => x[1]);
   const hourBars = a.hod.map((x, i) => [hl(i), x.c]);
@@ -139,6 +140,7 @@ body{font:15px system-ui;max-width:860px;margin:18px auto;padding:0 14px;backgro
 <div class=g2><div class=c><b>Blocked by filter</b>${bars(top(t, 'blk.'))}</div><div class=c><b>Games started</b>${bars(top(t, 'game.'))}</div></div>
 <div class=c><b>Most used words</b> <span class=m>(anonymous counts, no sentences or users)</span><br>${wordsTop.map(([x, n]) => `<span class=w>${esc(x)} <b>${num(n)}</b></span>`).join('') || '<span class=m>No data yet.</span>'}</div>
 <h3>Recent reports</h3>${reps.map(r => `<div class=c><b>${esc(r.at)}</b><br>Reported user: <code>${esc(r.reported || '?')}</code> ${r.reported ? '· ' + lk(esc(r.reported)) : ''}${(r.messages || []).map(m => `<div class=m><b>${esc(m.from)}</b>: ${esc(m.text)}</div>`).join('')}</div>`).join('') || '<div class=c>No reports yet.</div>'}
+<h3>Feedback</h3>${[...D.feedback].reverse().slice(0, 40).map(f => `<div class=c><b>${esc(f.kind)}</b> · <span class=m>${esc(f.at)}</span><br>${esc(f.text)}</div>`).join('') || '<div class=c>No feedback yet.</div>'}
 <h3>Bans</h3>${Object.entries(D.bans).map(([x, e]) => `<div class=c><code>${esc(x)}</code> · ${e ? 'until ' + new Date(e).toISOString() : 'permanent'} · <a href="/admin/unban?key=${k}&h=${esc(x)}&range=${sel.d}">Unban</a></div>`).join('') || '<div class=c>None.</div>'}`);
 }
-module.exports = { load, flush, inc, peak, uniq, words, addReport, isBanned, ban, unban, admin };
+module.exports = { load, flush, inc, peak, uniq, words, addReport, addFeedback, isBanned, ban, unban, admin };

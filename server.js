@@ -2,7 +2,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const { WebSocketServer } = require('ws');
 const stats = require('./stats');
 
-const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html']);
+const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html', '/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png']);
 const REPORTS = path.join(__dirname, 'reports.jsonl'), BANF = path.join(__dirname, 'bans.json');
 const SALT = process.env.SALT || 'privo-salt';
 const isBanned = h => stats.isBanned(h);
@@ -10,7 +10,7 @@ const ipOf = req => String(req.headers['x-forwarded-for'] || req.socket.remoteAd
 const ihash = req => crypto.createHash('sha256').update(SALT + ipOf(req)).digest('hex').slice(0, 12);
 const repCount = new Map();
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200); return res.end('ok'); }
@@ -67,6 +67,8 @@ const wantMet = (a, b) => a.want !== 'any' && b.me === a.want;
 // Matching: same country first, then nearby countries after 8s, anyone after 16s.
 // Each person honours their gender wish with 50% probability, relaxed after 14s so nobody waits forever.
 function allowed(a, b, now) {
+  if (!!a.wf !== !!b.wf) return false;
+  if ((a.blk && a.blk.has(b.ih)) || (b.blk && b.blk.has(a.ih))) return false;
   const w = Math.max(now - a.since, now - b.since);
   const bdOk = x => x.cc === 'BD' || (x.cc === 'XX' && w > 12000);
   if (a.scope === 'bd' && !bdOk(b)) return false;
@@ -127,7 +129,8 @@ wss.on('connection', (ws, req) => {
       case 'random':
         detach(ws);
         ws.me = ['m', 'f', 'o'].includes(m.me) ? m.me : 'o';
-        ws.want = 'any'; ws.pref = Math.random() < 0.5; ws.scope = m.scope === 'bd' ? 'bd' : 'world';
+        ws.want = 'any'; ws.pref = Math.random() < 0.5;
+        ws.wf = m.wf === true && ws.me === 'f'; if (ws.wf) stats.inc('wf'); ws.scope = m.scope === 'bd' ? 'bd' : 'world';
         ws.strict = Math.random() < 0.5; ws.since = Date.now();
         ws.tags = Array.isArray(m.tags) ? m.tags.slice(0, 3).map(t => String(t).slice(0, 12)) : [];
         stats.inc('g.' + ws.me); stats.inc('sc.' + ws.scope); ws.tags.forEach(t => stats.inc('tag.' + t));
@@ -182,9 +185,9 @@ wss.on('connection', (ws, req) => {
         break;
       }
       case 'g': {
-        const d = m.d || {}, gm = ['ttt', 'c4', 'rps', 'chess'].includes(d.game) ? d.game : 'ttt', n64 = v => Number.isInteger(v) && v >= 0 && v < 64 ? v : 0;
+        const d = m.d || {}, gm = ['ttt', 'c4', 'rps', 'chess', 'tod', 'wc'].includes(d.game) ? d.game : 'ttt', n64 = v => Number.isInteger(v) && v >= 0 && v < 64 ? v : 0;
         if (d.a === 'invite' && ws.peer) { stats.inc('games'); stats.inc('game.' + gm); }
-        if (ws.peer && ['invite', 'accept', 'decline', 'move', 'quit'].includes(d.a)) send(ws.peer, { t: 'g', d: { a: d.a, game: gm, i: n64(d.i), j: n64(d.j) } });
+        if (ws.peer && ['invite', 'accept', 'decline', 'move', 'quit'].includes(d.a)) send(ws.peer, { t: 'g', d: { a: d.a, game: gm, i: n64(d.i), j: n64(d.j), w: typeof d.w === 'string' ? d.w.replace(/[^a-z]/gi, '').slice(0, 20).toLowerCase() : '' } });
         break;
       }
       case 'typing': send(ws.peer, { t: 'typing' }); break;
@@ -195,6 +198,17 @@ wss.on('connection', (ws, req) => {
         const n = (repCount.get(bh) || 0) + 1; repCount.set(bh, n);
         if (n >= 3 && !stats.isBanned(bh)) { stats.ban(bh, Date.now() + 864e5); const bp = ws.peer; setTimeout(() => { try { bp.close(); } catch {} }, 50); }
         send(ws, { t: 'reported' }); detach(ws); break;
+      }
+      case 'block': {
+        if (!ws.peer) break;
+        const p = ws.peer; (ws.blk = ws.blk || new Set()).add(p.ih); (p.blk = p.blk || new Set()).add(ws.ih);
+        stats.inc('blocks'); detach(ws); break;
+      }
+      case 'fb': {
+        const now = Date.now(); if (now - (ws.fbAt || 0) < 30000) { send(ws, { t: 'fb_wait' }); break; }
+        const text = clean(m.text, 500).trim(); if (text.length < 3) break;
+        ws.fbAt = now; stats.addFeedback({ at: new Date().toISOString(), kind: ['idea', 'bug', 'other'].includes(m.kind) ? m.kind : 'other', text });
+        send(ws, { t: 'fb_ok' }); break;
       }
       case 'leave': detach(ws); break;
     }
