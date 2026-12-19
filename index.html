@@ -190,7 +190,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 @keyframes tw{0%,100%{opacity:.25;transform:translateZ(70px) scale(.7)}50%{opacity:1;transform:translateZ(70px) scale(1.15)}}
 .scene{flex:none;margin:0 0 4px;color:#f3f1ff;text-align:center;position:relative}
 .sv{display:block;width:min(100%,360px);height:auto;margin:0 auto;position:relative;filter:drop-shadow(0 10px 30px rgba(80,110,255,.35))}
-.stx{position:relative;padding:0 16px 12px;margin-top:-18px;display:flex;flex-direction:column;align-items:center;gap:9px}.stx>b{font-size:17px}
+.stx{position:relative;padding:0 16px 12px;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:9px}.stx>b{font-size:17px}
 .scene .cancel{padding:9px 30px;font-size:14px;background:rgba(80,100,255,.12);border:1px solid rgba(140,160,255,.5)}
 .ufo{animation:ub 4s ease-in-out infinite;transform-origin:160px 98px}@keyframes ub{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(1.2deg)}}
 .beam{animation:bp 2.4s ease-in-out infinite}@keyframes bp{0%,100%{opacity:.5}50%{opacity:1}}
@@ -211,6 +211,25 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(25deg)}4%{opacity:1}13%{opacity:0;transform:translate(-170px,80px) rotate(25deg)}100%{opacity:0}}
 .cry{align-self:center;margin:2px 0 6px;transform-origin:50% 90%;animation:sway 2.4s ease-in-out infinite}.cry svg{display:block}.tear{animation:tr 1.5s ease-in infinite}.t2{animation-delay:.6s}
 @keyframes tr{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+
+.h2{font-size:27px;letter-spacing:-.02em;font-weight:800;margin:4px 0 0}
+.land{padding:20px 18px;text-align:left;margin-top:0}.land h1{text-align:left;font-size:clamp(34px,10vw,46px);margin-top:0}.land .sub{text-align:left}
+.newp{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:99px;border:1px solid rgba(47,211,154,.4);background:rgba(47,211,154,.1);font-size:13px;margin-bottom:14px}
+.newp b{background:var(--green);color:#06261c;border-radius:99px;padding:2px 9px;font-size:11px}.newp i{font-style:normal;color:var(--muted);padding-left:4px;cursor:pointer}
+.bname{font-weight:700;color:var(--muted);font-size:15px;margin:4px 0 12px}
+.onl{display:flex;align-items:center;gap:8px;margin:14px 0 16px;font-size:15px;color:var(--muted)}.onl b{color:var(--text);font-size:17px}
+.cta{display:flex;gap:10px;align-items:center}.cta .btn{flex:1;padding:18px;font-size:17px;margin-top:0}
+.arrow{width:58px;height:58px;border-radius:50%;flex:none;background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(255,92,147,.6)}
+.zh{display:inline-flex;align-items:center;gap:6px;margin:18px auto 10px;padding:6px 14px;border-radius:99px;background:rgba(47,211,154,.12);color:var(--green);font-weight:700;font-size:14px}
+.checks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--text)}.checks li::before{content:"✓";color:var(--green);margin-right:6px;font-weight:800}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.sys.red{color:#ff5c6c;font-weight:700;font-size:15px;padding:10px 0 2px}
+.lc{align-self:center;width:min(100%,330px);padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;text-align:center;margin-top:6px}
+.lc .again{padding:13px;border-radius:14px;border:1.5px solid var(--green);color:var(--green);font-weight:700;background:rgba(47,211,154,.1)}.lc .again:disabled{opacity:.6}
+.lc p{margin:0;font-size:13px;color:var(--muted)}.lc .lq{color:var(--text);font-weight:700;font-size:16px}.lc hr{border:0;border-top:1px dashed var(--line);margin:2px 0}
+.lcr{display:flex;gap:8px}.lcr button{flex:1;padding:13px;border-radius:14px;font-weight:700;background:var(--card);border:1px solid var(--line)}.lcr .pri{background:linear-gradient(100deg,var(--green),#18b5d6);color:#06261c;border:0}
+.lcs{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.agchip{padding:8px 16px;border-radius:99px;background:rgba(47,211,154,.14);border:1px solid rgba(47,211,154,.5);color:#bff7e4;font-size:13px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -241,12 +260,31 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 
 <div class="bgfx" id="bgfx" aria-hidden="true"><div class="grid"></div><i class="neb a"></i><i class="neb b"></i><i class="shoot"></i><svg class="bplanet" viewBox="0 0 70 70"><defs><radialGradient id="b-pl" cx=".35" cy=".3"><stop offset="0" stop-color="#c7adff"/><stop offset="1" stop-color="#5a3fc0"/></radialGradient></defs><circle cx="35" cy="35" r="17" fill="url(#b-pl)"/><ellipse cx="35" cy="37" rx="32" ry="8" fill="none" stroke="#b99bff" stroke-width="3" transform="rotate(-18 35 37)"/></svg><b class="bcloud c1"></b><b class="bcloud c2"></b><b class="bcloud c3"></b></div>
 <div class="app">
-<section class="view" id="home">
+<section class="view" id="land">
   <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><div id="thm" class="menu glass" hidden></div></div></div></div>
   <div class="hero">
-    <svg width="104" height="97"><use href="#cat"/></svg>
-    <h1 data-k="h1">Behind the mask,<br><span>say what you mean</span></h1>
-    <p class="sub" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
+    <div class="card glass land">
+      <div class="newp" id="newp" role="note"><b>NEW</b><span>Play games with strangers</span><i id="newx" aria-label="Dismiss" role="button">✕</i></div>
+      <svg width="62" height="58"><use href="#cat"/></svg>
+      <p class="bname">Privo</p>
+      <h1 data-k="h1">Behind the mask,<br><span>say what you mean</span></h1>
+      <p class="sub" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
+      <p class="onl"><i class="dot"></i><b class="on">…</b><span>online now</span></p>
+      <div class="cta"><button class="btn main" id="go">Start chatting</button><button class="arrow" id="go2" aria-label="Start chatting">→</button></div>
+      <button class="btn orange ghost" id="goCode">Have a friend code? Join</button>
+      <div style="text-align:center"><span class="zh">🔒 Zero history</span></div>
+      <ul class="checks"><li>No signup, no profile</li><li>Chats are temporary</li><li>Deleted when you leave</li></ul>
+      <p class="note" data-k="landnote">We keep no chat history.</p>
+    </div>
+    <p class="legal" data-k="legal">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<section class="view" id="home" hidden>
+  <div class="top"><button class="icon" id="back" aria-label="Back">←</button><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
+  <div class="hero">
+    <h2 class="h2" data-k="setupT">Set up your chat</h2>
+    <p class="sub" data-k="setupS">Two quick choices, then you are in.</p>
     <div class="card glass">
       <p class="lab">I am</p>
       <div class="seg" id="me"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button><button data-v="o" aria-pressed="false">Other</button></div>
@@ -260,7 +298,6 @@ body.waiting .bgfx{opacity:1;visibility:visible}
       <button class="btn orange ghost" id="priv" disabled>Join with a code</button>
       <div id="panel" hidden><button class="btn green" id="create">Create a new code</button><div class="row"><input id="code" maxlength="8" placeholder="Enter a code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">Join</button></div></div>
     </div>
-    <p class="legal" data-k="legal">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
     <div class="chips"><span>Zero history</span><span>Text and voice</span><span>Voice effects</span></div>
     <p class="sub" data-k="hint" style="font-size:12px">Bangladesh connects you only with people in Bangladesh. Worldwide connects you fast, preferring your own country.</p>
   </div>
@@ -292,7 +329,7 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 <ellipse cx="138" cy="97" rx="10" ry="6.5" fill="#ffb566"/><ellipse cx="182" cy="97" rx="10" ry="6.5" fill="#ffb566"/></g></svg>
 <div class="stx"><b id="wt">Looking for someone…</b><div class="dots" id="wd"><b></b><b></b><b></b></div>
 <div id="cw" hidden><div class="codebox"><span class="code" id="cs"></span><button class="copy" id="copy">Copy</button></div><p style="font-size:13px;margin-top:8px;opacity:.85" id="cn">Send this code to one person. It works once and expires in 15 minutes.</p></div>
-<button class="cancel" id="cancel">Cancel</button></div></div>
+<button class="agchip" id="ag" hidden></button><button class="cancel" id="cancel">Cancel</button></div></div>
 </section>
 
 <section class="view" id="chat" hidden>
@@ -304,7 +341,7 @@ body.waiting .bgfx{opacity:1;visibility:visible}
   <div id="game" class="glass" hidden><div class="gh"><b id="gt">Games</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
   <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button class="stp" id="vstop">■ Stop</button><button id="vp" hidden>▶ Preview</button><button id="vc">Discard</button><button class="go" id="vs" hidden>Send</button></div></div>
   <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
-  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/></svg></button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.4c-2.4 0-4 2.6-4.5 6.6-.3 2.4.7 3.9 2.3 3.9 1.3 0 2.2-1 3.6-2.3.6-.6 1-.8 2-.8h4c1 0 1.4.2 2 .8 1.4 1.3 2.3 2.3 3.6 2.3 1.6 0 2.6-1.5 2.3-3.9-.5-4-2.1-6.6-4.5-6.6-1.2 0-2 .6-3.6.6h-4c-1.6 0-2.4-.6-3.2-.6z"/><path d="M7.4 10.4v3M5.9 11.9h3"/><circle cx="16.3" cy="10.9" r=".7"/><circle cx="14.9" cy="12.4" r=".7"/><circle cx="17.7" cy="12.4" r=".7"/><circle cx="16.3" cy="13.9" r=".7"/></svg></button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
 </div>
 <div id="fbm" class="ovl" hidden><div class="mbox glass"><h3>Send feedback</h3><select id="fbk"><option value="idea">Idea</option><option value="bug">Bug</option><option value="other">Other</option></select><textarea id="fbt" maxlength="500" rows="4" placeholder="Your message (500 characters max)"></textarea><div class="mb" style="margin-top:12px"><button id="fbn">Cancel</button><button id="fby">Send</button></div></div></div>
@@ -327,6 +364,9 @@ const K={
  wf:{en:'<b>Women-friendly mode.</b> Only connect with other women who turned this on (may take longer).',bn:'<b>উইমেন-ফ্রেন্ডলি মোড।</b> শুধু যে নারীরা এটা চালু করেছেন তাদের সাথেই সংযোগ হবে (একটু বেশি সময় লাগতে পারে)।'},
  hint:{en:'Bangladesh connects you only with people in Bangladesh. Worldwide connects you fast, preferring your own country.',bn:'Bangladesh বেছে নিলে শুধু বাংলাদেশের মানুষের সাথে সংযোগ হবে। Worldwide-এ দ্রুত সংযোগ হয়, নিজের দেশ আগে।'},
  legal:{en:'By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. · <a href="#" id="fbl">Feedback</a>',bn:'চালিয়ে গেলে আপনি <a href="/terms">শর্তাবলী</a> ও <a href="/privacy">গোপনীয়তা নীতি</a> মেনে নিচ্ছেন। · <a href="#" id="fbl">মতামত</a>'},
+ setupT:{en:'Set up your chat',bn:'চ্যাট সেট করো'},
+ setupS:{en:'Two quick choices, then you are in.',bn:'দুটো দ্রুত বাছাই, তারপরই শুরু।'},
+ landnote:{en:'We keep no chat history: a chat is deleted as soon as you both leave it. Only a reported chat is kept for safety review. You must be 18 or older.',bn:'আমরা চ্যাটের কোনো হিস্ট্রি রাখি না: দুজনেই বেরিয়ে গেলে চ্যাট মুছে যায়। শুধু রিপোর্ট করা চ্যাট নিরাপত্তা যাচাইয়ের জন্য রাখা হয়। বয়স ১৮ বা তার বেশি হতে হবে।'},
  tip:{en:'<b>💡 Make a friend</b><br>Enjoying this chat? Tap <b>♡ Friend</b> to swap a secret code and talk again later.',bn:'<b>💡 বন্ধু বানাও</b><br>চ্যাট ভালো লাগছে? <b>♡ বন্ধু</b> চেপে গোপন কোড বিনিময় করো, পরে আবার কথা বলতে পারবে।'}
 };
 const BN={'online':'অনলাইন','I am':'আমি','Male':'ছেলে','Female':'মেয়ে','Other':'অন্য','Connect with':'কাদের সাথে','🇧🇩 Bangladesh':'🇧🇩 বাংলাদেশ','🌍 Worldwide':'🌍 সারা বিশ্ব','Interests (up to 3, optional)':'আগ্রহ (৩টি পর্যন্ত, ঐচ্ছিক)',
@@ -340,7 +380,8 @@ const BN={'online':'অনলাইন','I am':'আমি','Male':'ছেলে'
 'Type a message…':'মেসেজ লেখো…','Enter a code':'কোড লেখো','Send feedback':'মতামত পাঠাও','Idea':'আইডিয়া','Bug':'সমস্যা','Your message (500 characters max)':'আপনার কথা (সর্বোচ্চ ৫০০ অক্ষর)',
 'Fishing':'মাছ ধরা','Laser':'লেজার','Bubbles':'বুদবুদ','Mouse':'ইঁদুর','Pet':'আদর','Play while you wait · pick a game':'অপেক্ষার সময় খেলো · একটা গেম বাছো',
 'Tap the fish to catch them. Gold fish = 5 points!':'মাছে ট্যাপ করে ধরো। সোনালি মাছ = ৫ পয়েন্ট!','Tap to move the red dot. Tease the cat and make it pounce!':'ট্যাপ করে লাল বিন্দু সরাও। বিড়ালকে খেপিয়ে ঝাঁপ দেওয়াও!','Tap bubbles to pop them. Small and golden ones score more.':'বুদবুদে ট্যাপ করে ফাটাও। ছোট ও সোনালি বুদবুদে বেশি পয়েন্ট।','Tap each mouse the moment it pops out. Faster is better!':'ইঁদুর উঁকি দিলেই ট্যাপ করো। যত দ্রুত, তত ভালো!','Tap or stroke the cat to make it purr. Fill the bar!':'বিড়ালকে ট্যাপ বা আদর করে ঘড়ঘড় করাও। বারটা ভরাও!',
-'Games':'গেম','Other games':'অন্য গেম','Catches':'ধরা','Popped':'ফাটানো','Caught':'ধরা','Last':'শেষ','Purr level':'ঘড়ঘড় মাত্রা','Score':'স্কোর','Combo':'কম্বো','Best':'সেরা','Saved friend codes':'সংরক্ষিত বন্ধুর কোড','🔔 Sound: ':'🔔 শব্দ: ','On':'চালু','Off':'বন্ধ','Disappearing: ':'অদৃশ্য মেসেজ: ',
+'Games':'গেম','NEW':'নতুন','Play games with strangers':'অচেনাদের সাথে গেম খেলো','online now':'এখন অনলাইনে','Start chatting':'কথা শুরু করো','Have a friend code? Join':'বন্ধুর কোড আছে? যোগ দাও','🔒 Zero history':'🔒 শূন্য হিস্ট্রি','No signup, no profile':'সাইনআপ নেই, প্রোফাইল নেই','Chats are temporary':'চ্যাট সাময়িক','Deleted when you leave':'বের হলেই মুছে যায়',
+'Stranger left the chat.':'অচেনা বন্ধু চ্যাট ছেড়ে চলে গেছে।','Stranger left':'অচেনা বন্ধু চলে গেছে','⟳ Talk again':'⟳ আবার কথা বলো','Talk again':'আবার কথা বলো','Ended by mistake? Both of you must tap it within a minute.':'ভুলে শেষ হয়ে গেছে? এক মিনিটের মধ্যে দুজনকেই এটা চাপতে হবে।','Chat over. Talk to someone new?':'চ্যাট শেষ। নতুন কারও সাথে কথা বলবে?','🔖 Save chat on this phone':'🔖 চ্যাট ফোনে সংরক্ষণ করো','Chat saved on this phone.':'চ্যাট ফোনে সংরক্ষিত হয়েছে।','Nothing to save.':'সংরক্ষণ করার মতো কিছু নেই।','Waiting for them…':'তাদের অপেক্ষায়…','Asked. Waiting for them…':'অনুরোধ পাঠানো হয়েছে…','Too late: this chat can’t be resumed.':'দেরি হয়ে গেছে: এই চ্যাট আর ফেরানো যাবে না।','🔄 They want to keep talking':'🔄 তারা আবার কথা বলতে চায়','They want to talk again. Tap “Talk again”.':'তারা আবার কথা বলতে চায়। “আবার কথা বলো” চাপো।','Please confirm you are 18 or older.':'আগে নিশ্চিত করো তোমার বয়স ১৮ বা তার বেশি।','No thanks':'না, ধন্যবাদ','Other games':'অন্য গেম','Catches':'ধরা','Popped':'ফাটানো','Caught':'ধরা','Last':'শেষ','Purr level':'ঘড়ঘড় মাত্রা','Score':'স্কোর','Combo':'কম্বো','Best':'সেরা','Saved friend codes':'সংরক্ষিত বন্ধুর কোড','🔔 Sound: ':'🔔 শব্দ: ','On':'চালু','Off':'বন্ধ','Disappearing: ':'অদৃশ্য মেসেজ: ',
 'Messages now vanish after':'এখন মেসেজ মিলিয়ে যাবে','seconds.':'সেকেন্ড পরে।','Disappearing messages are off.':'অদৃশ্য মেসেজ বন্ধ।',
 'Connecting… try again in a moment.':'সংযোগ হচ্ছে… একটু পরে চেষ্টা করো।','Enter the 6-character code.':'৬ অক্ষরের কোড লেখো।','Code copied':'কোড কপি হয়েছে','Select and copy the code.':'কোডটা নিজে কপি করো।','Pick up to 3.':'সর্বোচ্চ ৩টি বাছো।',
 'Allow microphone access to send voice messages.':'ভয়েস পাঠাতে মাইকের অনুমতি দাও।','Voice messages aren’t supported on this browser.':'এই ব্রাউজারে ভয়েস মেসেজ চলে না।','Too short. Hold on a little longer.':'খুব ছোট। আরেকটু রেকর্ড করো।','That recording is too long.':'রেকর্ডিং অনেক বড়।','Could not play this audio.':'অডিও বাজানো গেল না।',
@@ -367,7 +408,7 @@ const vv=window.visualViewport;
 function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');window.scrollTo(0,0);sc()}
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
-const show=id=>{['home','wait','chat'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait')};
+const show=id=>{['land','home','wait','chat'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait')};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=L(t);document.body.append(e);setTimeout(()=>e.remove(),2800)}
 const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('Connecting… try again in a moment.')};
 function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onmessage=e=>handle(JSON.parse(e.data));ws.onclose=()=>{if(live)endChat(false);setTimeout(connect,1500)}}
@@ -385,7 +426,7 @@ function party(kind,title,sub){
 }
 
 const log=$('#log'),sc=()=>{log.scrollTop=log.scrollHeight};
-function sys(t,node){const d=document.createElement('div');d.className='sys';d.textContent=L(t);if(node)d.append(document.createElement('br'),node);log.append(d);sc()}
+function sys(t,node,cls){const d=document.createElement('div');d.className='sys'+(cls?' '+cls:'');d.textContent=L(t);if(node)d.append(document.createElement('br'),node);log.append(d);sc()}
 function mk(id,who){exch++;if(exch===3)maybeTip();const r=document.createElement('div');r.className='mrow '+who;const b=document.createElement('div');b.className='bub';b.dataset.id=id;const rx=document.createElement('div');rx.className='rx';r.append(b,rx);log.append(r);msgs[id]={who,r,b,rx,e:{}};sc();expire(id);return b}
 function addMsg(id,text,who,reply){const b=mk(id,who);if(reply){const q=document.createElement('div');q.className='quote';q.textContent=reply.text;b.append(q)}b.append(document.createTextNode(text));msgs[id].text=text}
 function expire(id){if(timerSec)setTimeout(()=>del(id,true),timerSec*1000)}
@@ -414,8 +455,8 @@ log.addEventListener('touchend',()=>{if(!sb)return;sb.style.transform='';if(dx>5
 function cryCat(){const d=document.createElement('div');d.className='cry';d.innerHTML='<svg viewBox="0 0 120 112" width="74" height="69" aria-hidden="true"><use href="#cat"/><use href="#ex-sad"/><path class="tear" d="M42,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/><path class="tear t2" d="M78,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/></svg>';log.append(d);sc()}
 function endChat(sad){
   live=false;gReset();hideBn();hideTip();clearTimeout(tipT);$('#in').disabled=true;$('#send').disabled=true;$('#mic').disabled=true;$('#typing').textContent='';closePicker();clearReply();closeRec();clearTimeout(idleT);
-  sys(sad?'Your chat partner left the conversation.':'Connection lost.');setNext(mode==='random'?'New chat':'Home');
-  if(sad){mood('sad');cryCat()}
+  sys(sad?'Stranger left the chat.':'Connection lost.',null,'red');setNext(mode==='random'?'New chat':'Home');
+  if(sad){mood('sad');cryCat();setWho('Stranger left')}leaveCard(sad);
 }
 
 /* voice */
@@ -564,9 +605,9 @@ const GPOND={init(P){P.fish=[];P.bub=[];for(let i=0;i<8;i++)spawnFish(true)},
     g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(0,0);for(let x=0;x<=W;x+=10)g.lineTo(x,9+Math.sin(x*.05+P.t*2)*3);g.lineTo(W,0);g.closePath();g.fill();
     if(Math.random()<dt*3)P.bub.push({x:Math.random()*W,y:H+6,r:2+Math.random()*4,v:20+Math.random()*30});
     g.fillStyle='rgba(255,255,255,.25)';P.bub=P.bub.filter(b=>{b.y-=b.v*dt;b.x+=Math.sin(P.t*2+b.r)*.3;if(b.y<-8)return false;g.beginPath();g.arc(b.x,b.y,b.r,0,TAU);g.fill();return true});
-    P.fish.sort((a,b)=>a.z-b.z);
-    P.fish=P.fish.filter(f=>{if(f.caught){f.caught+=dt*1.5;f.y-=dt*130;if(f.caught>=1){spawnFish(false);return false}}else{f.x+=f.vx*dt;f.ph+=dt*(5+Math.abs(f.vx)*.06);f.y+=Math.sin(P.t*1.4+f.by)*10*dt;
-      if((f.vx>0&&f.x>W+60)||(f.vx<0&&f.x<-60)){spawnFish(false);return false}}drawFish(f);return true})},
+    P.fish.sort((a,b)=>a.z-b.z);let need=0;
+    P.fish=P.fish.filter(f=>{if(f.caught){f.caught+=dt*1.5;f.y-=dt*130;if(f.caught>=1){need++;return false}}else{f.x+=f.vx*dt;f.ph+=dt*(5+Math.abs(f.vx)*.06);f.y+=Math.sin(P.t*1.4+f.by)*10*dt;
+      if((f.vx>0&&f.x>W+60)||(f.vx<0&&f.x<-60)){need++;return false}}drawFish(f);return true});for(let i=0;i<need;i++)spawnFish(false);while(P.fish.length<8)spawnFish(false)},
   hit(P,x,y){P.fx.push({type:'paw',x,y,k:0,life:.45});let hit=null;
     for(let i=P.fish.length-1;i>=0;i--){const f=P.fish[i];if(!f.caught&&Math.hypot(f.x-x,(f.y-y)*1.3)<f.size*1.25){hit=f;break}}
     if(!hit){P.combo=0;return}
@@ -660,6 +701,24 @@ function applyLang(){
 }
 $('#lang').onclick=()=>{LANG=LANG==='bn'?'en':'bn';try{localStorage.setItem('pv-lang',LANG)}catch{}applyLang()};
 
+/* v6: landing, talk again, leave card */
+$('#go').onclick=$('#go2').onclick=()=>show('home');
+$('#goCode').onclick=()=>{show('home');$('#panel').hidden=false};
+$('#back').onclick=()=>show('land');
+(function(){let seen=false;try{seen=localStorage.getItem('pv-new')==='1'}catch{}const p=$('#newp');if(seen)p.hidden=true;$('#newx').onclick=e=>{e.stopPropagation();p.hidden=true;try{localStorage.setItem('pv-new','1')}catch{}};p.onclick=()=>show('home')})();
+let againUntil=0,agI=null;
+function agTick(){const left=Math.ceil((againUntil-Date.now())/1000),b=$('#ag');if(left<=0){b.hidden=true;clearInterval(agI);return}b.hidden=false;b.textContent=L('⟳ Talk again')+' ('+left+'s)'}
+function agStart(sec){againUntil=Math.max(againUntil,Date.now()+(sec||60)*1000);agTick();clearInterval(agI);agI=setInterval(agTick,1000)}
+$('#ag').onclick=()=>out({t:'again'});
+function saveChat(){const lines=Object.values(msgs).filter(m=>!m.gone).map(m=>(m.who==='me'?'Me':'Stranger')+': '+(m.text||'[voice message]'));if(!lines.length)return toast('Nothing to save.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.download='privo-chat.txt';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Chat saved on this phone.')}
+function leaveCard(canAgain){const c=document.createElement('div');c.className='lc';
+  if(canAgain){const a=document.createElement('button');a.className='again';a.textContent=L('⟳ Talk again');a.onclick=()=>{out({t:'again'});a.disabled=true;a.textContent=L('Waiting for them…')};const n=document.createElement('p');n.textContent=L('Ended by mistake? Both of you must tap it within a minute.');c.append(a,n,document.createElement('hr'))}
+  const q=document.createElement('p');q.className='lq';q.textContent=L('Chat over. Talk to someone new?');
+  const r=document.createElement('div');r.className='lcr';const h=document.createElement('button');h.textContent=L('Home');h.onclick=()=>show('land');
+  const nw=document.createElement('button');nw.className='pri';nw.textContent=L('New chat');nw.onclick=()=>{if(mode==='random')startRandom();else show('home')};r.append(h,nw);
+  const svb=document.createElement('button');svb.className='lcs';svb.textContent=L('🔖 Save chat on this phone');svb.onclick=saveChat;
+  c.append(q,r,svb);log.append(c);sc()}
 /* themes */
 const THEMES=[['light','Cream','#f4efe8','#4f6bff'],['dark','Midnight','#0b0d1c','#4f6bff'],['amoled','AMOLED','#000','#8a7bff'],['ocean','Ocean','#06182b','#2aa8ff'],['sunset','Sunset','#1d0f17','#ff7a3d'],['mint','Mint','#eefaf4','#12b886'],['lavender','Lavender','#f3effc','#7a5cff'],['rose','Rose','#fff0f3','#ff4d7d']];
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('pv-theme',t)}catch{}$$('#thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
@@ -779,7 +838,7 @@ function handle(m){
     case 'searching':$('#wt').textContent=L('Looking for someone…');$('#cw').hidden=true;$('#wd').hidden=false;show('wait');fishStart();break;
     case 'code':$('#wt').textContent=L(m.wait?'Waiting for the other person':'Waiting for your friend');$('#cn').textContent=L(m.wait?'Ask them to enter this same code. It stays valid for 15 minutes.':'Send this code to one person. It works once and expires in 15 minutes.');$('#cs').textContent=m.code.slice(0,3)+'-'+m.code.slice(3);$('#cw').hidden=false;show('wait');fishStart();break;
     case 'matched':
-      fishStop();mode=m.mode;live=true;msgs={};gReset();vok=false;vPend=false;exch=0;hideBn();hideTip();clearTimeout(tipT);tipT=setTimeout(maybeTip,25000);log.textContent='';clearReply();timerSec=0;tmLabel();closeRec();
+      fishStop();clearInterval(agI);$('#ag').hidden=true;againUntil=0;mode=m.mode;live=true;msgs={};gReset();vok=false;vPend=false;exch=0;hideBn();hideTip();clearTimeout(tipT);tipT=setTimeout(maybeTip,25000);log.textContent='';clearReply();timerSec=0;tmLabel();closeRec();
       ['#in','#send','#mic'].forEach(s=>$(s).disabled=false);setFr('♡ Friend');$('#fr').classList.remove('pulse');mood('none');
       setWho(mode==='private'?'Private room':'Stranger');setNext(mode==='private'?'Leave':'Next');
       sys(mode==='private'?'Connected. Say hi!':m.tier===0?'Connected with someone from your country. Say hi!':m.tier===1?'Connected with someone from a nearby country. Say hi!':'Connected with someone from another country. Say hi!');
@@ -791,6 +850,9 @@ function handle(m){
     case 'del':del(m.id);break;
     case 'timer':timerSec=m.sec;tmLabel();sys(m.sec?L('Messages now vanish after')+' '+m.sec+' '+L('seconds.'):'Disappearing messages are off.');break;
     case 'g':gRecv(m.d);break;
+    case 'again_ask':notify();if(live)banner('🔄 They want to keep talking',[{l:'Talk again',fn:()=>out({t:'again'})},{l:'No thanks',fn:()=>{}}]);else{toast('They want to talk again. Tap “Talk again”.');agStart(30)}break;
+    case 'again_wait':toast('Asked. Waiting for them…');break;
+    case 'again_no':toast('Too late: this chat can’t be resumed.');break;
     case 'typing':$('#typing').textContent='typing…';clearTimeout(typeT);typeT=setTimeout(()=>$('#typing').textContent='',2000);break;
     case 'blocked':{const x=msgs[m.id];if(x){x.r.remove();delete msgs[m.id]}toast(m.why==='abuse'?'Please keep it respectful.':m.why==='number'?'Phone numbers can’t be shared.':m.why==='link'?'Links can’t be shared.':'Social media handles can’t be shared.');break}
     case 'friendwait':toast('Friend request sent. Waiting for them…');setFr('♥ Requested');break;
@@ -819,14 +881,14 @@ $('#ok').onchange=sync;
 const startRandom=()=>out({t:'random',me:sel.me,scope:sel.scope,tags:sel.tags,wf:sel.me==='f'&&$('#wf').checked});
 $('#random').onclick=()=>{mode='random';startRandom()};
 $('#priv').onclick=()=>{$('#panel').hidden=!$('#panel').hidden};
-$('#create').onclick=()=>{mode='private';out({t:'create'})};
-const join=()=>{const c=$('#code').value.trim();if(c.length<6)return toast('Enter the 6-character code.');mode='private';out({t:'join',code:c})};
+$('#create').onclick=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');mode='private';out({t:'create'})};
+const join=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');const c=$('#code').value.trim();if(c.length<6)return toast('Enter the 6-character code.');mode='private';out({t:'join',code:c})};
 $('#join').onclick=join;$('#code').onkeydown=e=>{if(e.key==='Enter')join()};
 $('#cancel').onclick=()=>{out({t:'leave'});fishStop();show('home')};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cs').textContent.replace('-',''));toast('Code copied')}catch{toast('Select and copy the code.')}};
 $('#next').onclick=()=>{
   const go=()=>{if(mode==='random')startRandom();else{out({t:'leave'});show('home')}};
-  if(live)askConfirm(mode==='random'?'Skip to someone new?':'Leave this room?',mode==='random'?'This chat will end for both of you.':'This private chat will end. Add each other as friends first if you want to talk again.',mode==='random'?'Yes, next':'Leave',go);else go();
+  if(live)askConfirm(mode==='random'?'Skip to someone new?':'Leave this room?',mode==='random'?'This chat will end for both of you.':'This private chat will end. Add each other as friends first if you want to talk again.',mode==='random'?'Yes, next':'Leave',()=>{if(mode==='random')agStart(60);go()});else go();
 };
 $('#mn').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
 $('#menu').addEventListener('click',()=>{$('#menu').hidden=true});

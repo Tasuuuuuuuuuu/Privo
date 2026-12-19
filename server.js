@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server, maxPayload: 262144 });
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const rooms = new Map(), pool = new Set(), geo = new Map();
+const rooms = new Map(), pool = new Set(), geo = new Map(), pending = new Map();
 const NB = { BD: ['IN', 'NP', 'BT', 'MM', 'LK', 'PK', 'MV'], IN: ['BD', 'NP', 'BT', 'PK', 'LK', 'MM', 'MV'], NP: ['IN', 'BD', 'BT'], BT: ['IN', 'BD', 'NP'], LK: ['IN', 'MV', 'BD'], PK: ['IN', 'AF', 'IR'], MM: ['BD', 'IN', 'TH'], MV: ['LK', 'IN'] };
 const EMOJI = new Set(['❤️', '😂', '😮', '😢', '👍']);
 
@@ -108,6 +108,7 @@ function detach(c) {
   const p = c.peer; c.peer = null; c.log = null; c.fr = false; c.vok = false;
   if (p && c.pairAt) { stats.inc('chats'); stats.inc('secs', Math.round((Date.now() - c.pairAt) / 1000)); }
   c.pairAt = 0; if (p) p.pairAt = 0;
+  if (p) { const key = crypto.randomBytes(6).toString('hex'); pending.set(key, { a: c, b: p, until: Date.now() + 60000, ready: new Set() }); c.last = p.last = key; }
   if (p) { p.peer = null; p.log = null; p.fr = false; p.vok = false; send(p, { t: 'ended' }); }
 }
 
@@ -197,18 +198,28 @@ wss.on('connection', (ws, req) => {
         stats.addReport({ at: new Date().toISOString(), reporter: ws.tag, reported: bh, messages: ws.log }); stats.inc('reports');
         const n = (repCount.get(bh) || 0) + 1; repCount.set(bh, n);
         if (n >= 3 && !stats.isBanned(bh)) { stats.ban(bh, Date.now() + 864e5); const bp = ws.peer; setTimeout(() => { try { bp.close(); } catch {} }, 50); }
-        send(ws, { t: 'reported' }); detach(ws); break;
+        send(ws, { t: 'reported' }); detach(ws); pending.delete(ws.last); break;
       }
       case 'block': {
         if (!ws.peer) break;
         const p = ws.peer; (ws.blk = ws.blk || new Set()).add(p.ih); (p.blk = p.blk || new Set()).add(ws.ih);
-        stats.inc('blocks'); detach(ws); break;
+        stats.inc('blocks'); detach(ws); pending.delete(ws.last); break;
       }
       case 'fb': {
         const now = Date.now(); if (now - (ws.fbAt || 0) < 30000) { send(ws, { t: 'fb_wait' }); break; }
         const text = clean(m.text, 500).trim(); if (text.length < 3) break;
         ws.fbAt = now; stats.addFeedback({ at: new Date().toISOString(), kind: ['idea', 'bug', 'other'].includes(m.kind) ? m.kind : 'other', text });
         send(ws, { t: 'fb_ok' }); break;
+      }
+      case 'again': {
+        const r = pending.get(ws.last);
+        if (!r || r.until < Date.now() || ws.peer) { send(ws, { t: 'again_no' }); break; }
+        const other = r.a === ws ? r.b : r.a;
+        if (other.readyState !== 1 || other.peer) { send(ws, { t: 'again_no' }); break; }
+        r.ready.add(ws);
+        if (r.ready.has(other)) { pending.delete(ws.last); pool.delete(ws); pool.delete(other); stats.inc('rematch'); pair(ws, other, 'random'); }
+        else { send(ws, { t: 'again_wait' }); send(other, { t: 'again_ask' }); }
+        break;
       }
       case 'leave': detach(ws); break;
     }
@@ -218,6 +229,7 @@ wss.on('connection', (ws, req) => {
 });
 
 setInterval(match, 1500);
+setInterval(() => { const n = Date.now(); pending.forEach((v, k) => { if (v.until < n) pending.delete(k); }); }, 30000);
 setInterval(() => { const n = Date.now(); pairCodes.forEach((v, k) => { if (v < n) pairCodes.delete(k); }); }, 600000);
 setInterval(() => wss.clients.forEach(c => { if (!c.alive) return c.terminate(); c.alive = false; c.ping(); }), 30000);
 setInterval(() => stats.flush(), 60000);
