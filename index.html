@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Privo: talk freely, leave no trace</title>
 <meta name="description" content="No signup, text and voice only. Chat with a random stranger or a friend through a private code.">
-<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d1c"><link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{--bg:#f4efe8;--card:rgba(255,255,255,.75);--text:#1d1a2b;--muted:#6d6882;--line:rgba(60,50,110,.13);--blue:#4f6bff;--pink:#ff5c93;--green:#2fd39a;--gold:#ffc766;--g1:#8aa0ff;--g2:#ffa6c4;--wall:#2b2f8f;color-scheme:light}
@@ -188,10 +188,9 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 .halo{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,147,.55),rgba(79,107,255,.35) 55%,transparent 72%);transform:translateZ(-30px);filter:blur(10px)}
 .sp{position:absolute;font-style:normal;color:var(--gold);transform:translateZ(70px);animation:tw 2.6s infinite}.s1{top:-6px;right:6px;font-size:20px}.s2{left:-8px;top:46%;font-size:14px;color:#9bb5ff;animation-delay:.8s}.s3{right:-10px;bottom:12px;font-size:12px;color:#ff9db8;animation-delay:1.5s}
 @keyframes tw{0%,100%{opacity:.25;transform:translateZ(70px) scale(.7)}50%{opacity:1;transform:translateZ(70px) scale(1.15)}}
-.scene{flex:none;margin:6px 0 14px;border-radius:24px;border:1px solid rgba(120,140,255,.28);overflow:hidden;color:#f3f1ff;text-align:center;background:radial-gradient(circle at 50% 28%,#1a2160,#0b0d22 72%);position:relative}
-.scene::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
-.sv{display:block;width:100%;height:auto;position:relative}
-.stx{position:relative;padding:0 16px 18px;margin-top:-6px;display:flex;flex-direction:column;align-items:center;gap:9px}.stx>b{font-size:17px}
+.scene{flex:none;margin:0 0 4px;color:#f3f1ff;text-align:center;position:relative}
+.sv{display:block;width:min(100%,360px);height:auto;margin:0 auto;position:relative;filter:drop-shadow(0 10px 30px rgba(80,110,255,.35))}
+.stx{position:relative;padding:0 16px 12px;margin-top:-18px;display:flex;flex-direction:column;align-items:center;gap:9px}.stx>b{font-size:17px}
 .scene .cancel{padding:9px 30px;font-size:14px;background:rgba(80,100,255,.12);border:1px solid rgba(140,160,255,.5)}
 .ufo{animation:ub 4s ease-in-out infinite;transform-origin:160px 98px}@keyframes ub{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(1.2deg)}}
 .beam{animation:bp 2.4s ease-in-out infinite}@keyframes bp{0%,100%{opacity:.5}50%{opacity:1}}
@@ -199,6 +198,19 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 .tw{animation:tw2 2.6s infinite}.t2{animation-delay:.9s}.t3{animation-delay:1.7s}@keyframes tw2{0%,100%{opacity:.2}50%{opacity:1}}
 .plt{animation:pf 6s ease-in-out infinite}@keyframes pf{50%{transform:translateY(-4px)}}
 .cl{animation:cd 12s ease-in-out infinite alternate}@keyframes cd{to{transform:translateX(-14px)}}
+
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#1b2468 0%,#0b0d22 64%)}
+body.waiting .bgfx{opacity:1;visibility:visible}
+.bgfx .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px}
+.st{position:absolute;border-radius:50%;background:#fff;animation:tw2 var(--d,3s) infinite}
+.neb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.38;animation:nb 14s ease-in-out infinite alternate}.neb.a{width:260px;height:260px;left:-70px;top:22%;background:#3b4bff}.neb.b{width:240px;height:240px;right:-80px;top:44%;background:#b02f8f;animation-delay:-6s}
+@keyframes nb{to{transform:translate(30px,-24px) scale(1.18)}}
+.bplanet{position:absolute;right:6%;top:12%;width:76px;height:76px;animation:pf 6s ease-in-out infinite}
+.bcloud{position:absolute;bottom:-50px;border-radius:50%;background:#2a2f9a;opacity:.55}.c1{left:-60px;width:230px;height:150px;animation:cd 14s ease-in-out infinite alternate}.c2{right:-80px;width:270px;height:170px;background:#3a3fd0;animation:cd 17s ease-in-out infinite alternate-reverse}.c3{left:28%;width:210px;height:120px;bottom:-70px;opacity:.4;animation:cd 11s ease-in-out infinite alternate}
+.shoot{position:absolute;left:72%;top:9%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot 7s infinite 2s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(25deg)}4%{opacity:1}13%{opacity:0;transform:translate(-170px,80px) rotate(25deg)}100%{opacity:0}}
+.cry{align-self:center;margin:2px 0 6px;transform-origin:50% 90%;animation:sway 2.4s ease-in-out infinite}.cry svg{display:block}.tear{animation:tr 1.5s ease-in infinite}.t2{animation-delay:.6s}
+@keyframes tr{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -227,11 +239,12 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 <path d="M12 74L28 76M12 84L28 81M108 74L92 76M108 84L92 81" stroke="#7a4a2a" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
 </symbol></defs></svg>
 
+<div class="bgfx" id="bgfx" aria-hidden="true"><div class="grid"></div><i class="neb a"></i><i class="neb b"></i><i class="shoot"></i><svg class="bplanet" viewBox="0 0 70 70"><defs><radialGradient id="b-pl" cx=".35" cy=".3"><stop offset="0" stop-color="#c7adff"/><stop offset="1" stop-color="#5a3fc0"/></radialGradient></defs><circle cx="35" cy="35" r="17" fill="url(#b-pl)"/><ellipse cx="35" cy="37" rx="32" ry="8" fill="none" stroke="#b99bff" stroke-width="3" transform="rotate(-18 35 37)"/></svg><b class="bcloud c1"></b><b class="bcloud c2"></b><b class="bcloud c3"></b></div>
 <div class="app">
 <section class="view" id="home">
-  <div class="top"><div class="brand"><img class="bimg" src="/logo.webp" alt="" width="30" height="30">Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><div id="thm" class="menu glass" hidden></div></div></div></div>
+  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><div id="thm" class="menu glass" hidden></div></div></div></div>
   <div class="hero">
-    <div class="logo3d"><div class="l3a"><div class="l3b" id="l3b"><i class="halo"></i><img src="/logo.webp" alt="Privo: a cat wearing a blue mask" width="150" height="150"><b class="sp s1">✦</b><b class="sp s2">✦</b><b class="sp s3">✦</b></div></div></div>
+    <svg width="104" height="97"><use href="#cat"/></svg>
     <h1 data-k="h1">Behind the mask,<br><span>say what you mean</span></h1>
     <p class="sub" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
     <div class="card glass">
@@ -255,18 +268,14 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 
 <section class="view" id="wait" hidden>
   
-  <div class="top"><div class="brand"><img class="bimg" src="/logo.webp" alt="" width="30" height="30">Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
+  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
   <div class="fishbox" id="fishbox" hidden><p id="mgt">Play while you wait · pick a game</p><div id="mgs"><button data-g="pond" aria-pressed="true"><i>🐟</i>Fishing</button><button data-g="laser" aria-pressed="false"><i>🔴</i>Laser</button><button data-g="bubble" aria-pressed="false"><i>🫧</i>Bubbles</button><button data-g="mouse" aria-pressed="false"><i>🐭</i>Mouse</button><button data-g="pet" aria-pressed="false"><i>🐱</i>Pet</button></div><div class="cvw"><canvas id="pond" aria-label="Waiting mini-game"></canvas><span id="fsc"></span></div><p id="mgh"></p></div>
   <div class="scene"><svg class="sv" viewBox="0 0 320 170" role="img" aria-label="A masked cat in a flying saucer looking for someone">
 <defs><linearGradient id="u-ufb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dbbff"/><stop offset="1" stop-color="#3d4fb8"/></linearGradient>
-<linearGradient id="u-ufd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0ff" stop-opacity=".55"/><stop offset="1" stop-color="#3b3fd8" stop-opacity=".22"/></linearGradient>
+<linearGradient id="u-ufd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0ff" stop-opacity=".5"/><stop offset="1" stop-color="#3b3fd8" stop-opacity=".2"/></linearGradient>
 <linearGradient id="u-bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
-<radialGradient id="u-pl" cx=".35" cy=".3"><stop offset="0" stop-color="#c7adff"/><stop offset="1" stop-color="#5a3fc0"/></radialGradient>
 <radialGradient id="u-av"><stop offset=".55" stop-color="#16236e"/><stop offset="1" stop-color="#3b6bff" stop-opacity=".75"/></radialGradient>
-<path id="u-sp" d="M0,-6L1.5,-1.5L6,0L1.5,1.5L0,6L-1.5,1.5L-6,0L-1.5,-1.5Z"/>
 <g id="u-person"><circle cy="-3" r="3.2" fill="#d6e4ff"/><path d="M-6,7a6,6 0 0 1 12,0z" fill="#d6e4ff"/></g></defs>
-<use href="#u-sp" class="tw" transform="translate(42,26) scale(.9)" fill="#ffc766"/><use href="#u-sp" class="tw t2" transform="translate(88,14) scale(.55)" fill="#9bb5ff"/><use href="#u-sp" class="tw t3" transform="translate(222,20) scale(.7)" fill="#ffc766"/><use href="#u-sp" class="tw t2" transform="translate(300,86) scale(.6)" fill="#9bb5ff"/><use href="#u-sp" class="tw" transform="translate(16,96) scale(.5)" fill="#fff"/>
-<g class="plt"><circle cx="268" cy="36" r="14" fill="url(#u-pl)"/><ellipse cx="268" cy="38" rx="27" ry="7" fill="none" stroke="#b99bff" stroke-width="3" transform="rotate(-18 268 38)"/></g>
 <ellipse cx="160" cy="98" rx="138" ry="50" fill="none" stroke="#8aa4ff" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="5 6"/>
 <g><animateMotion dur="16s" repeatCount="indefinite" path="M22,98A138,50 0 1,1 298,98A138,50 0 1,1 22,98"/><circle r="13" fill="url(#u-av)" stroke="#5d8bff" stroke-width="1.5"/><use href="#u-person"/></g>
 <g><animateMotion dur="16s" begin="-5.3s" repeatCount="indefinite" path="M22,98A138,50 0 1,1 298,98A138,50 0 1,1 22,98"/><circle r="13" fill="url(#u-av)" stroke="#5d8bff" stroke-width="1.5"/><use href="#u-person"/></g>
@@ -280,8 +289,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
 <circle cx="147" cy="76" r="5.6" fill="#fff"/><circle cx="173" cy="76" r="5.6" fill="#fff"/><g class="eye"><circle cx="148" cy="77" r="3.2" fill="#1b1730"/><circle cx="174" cy="77" r="3.2" fill="#1b1730"/></g>
 <path d="M157,89l3,3l3,-3z" fill="#ff6b95"/>
 <path d="M107,94C107,38 213,38 213,94" fill="url(#u-ufd)" stroke="#bcd0ff" stroke-opacity=".7" stroke-width="1.4"/><path d="M118,70C125,52 143,44 158,43" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="138" cy="97" rx="10" ry="6.5" fill="#ffb566"/><ellipse cx="182" cy="97" rx="10" ry="6.5" fill="#ffb566"/></g>
-<g class="cl"><circle cx="40" cy="168" r="22" fill="#2a2f9a" opacity=".85"/><circle cx="72" cy="172" r="18" fill="#3a3fd0" opacity=".7"/><circle cx="270" cy="168" r="24" fill="#2a2f9a" opacity=".85"/><circle cx="302" cy="170" r="18" fill="#3a3fd0" opacity=".7"/></g></svg>
+<ellipse cx="138" cy="97" rx="10" ry="6.5" fill="#ffb566"/><ellipse cx="182" cy="97" rx="10" ry="6.5" fill="#ffb566"/></g></svg>
 <div class="stx"><b id="wt">Looking for someone…</b><div class="dots" id="wd"><b></b><b></b><b></b></div>
 <div id="cw" hidden><div class="codebox"><span class="code" id="cs"></span><button class="copy" id="copy">Copy</button></div><p style="font-size:13px;margin-top:8px;opacity:.85" id="cn">Send this code to one person. It works once and expires in 15 minutes.</p></div>
 <button class="cancel" id="cancel">Cancel</button></div></div>
@@ -293,10 +301,10 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.
   <div id="bn" class="glass" hidden></div>
   <div id="log" aria-live="polite"></div>
   <div id="typing"></div>
-  <div id="game" class="glass" hidden><div class="gh"><b>Tic-Tac-Toe</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
+  <div id="game" class="glass" hidden><div class="gh"><b id="gt">Games</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
   <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button class="stp" id="vstop">■ Stop</button><button id="vp" hidden>▶ Preview</button><button id="vc">Discard</button><button class="go" id="vs" hidden>Send</button></div></div>
   <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
-  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1"/><circle cx="18.5" cy="13" r="1"/></svg></button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/></svg></button><input id="in" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
 </div>
 <div id="fbm" class="ovl" hidden><div class="mbox glass"><h3>Send feedback</h3><select id="fbk"><option value="idea">Idea</option><option value="bug">Bug</option><option value="other">Other</option></select><textarea id="fbt" maxlength="500" rows="4" placeholder="Your message (500 characters max)"></textarea><div class="mb" style="margin-top:12px"><button id="fbn">Cancel</button><button id="fby">Send</button></div></div></div>
@@ -332,7 +340,7 @@ const BN={'online':'অনলাইন','I am':'আমি','Male':'ছেলে'
 'Type a message…':'মেসেজ লেখো…','Enter a code':'কোড লেখো','Send feedback':'মতামত পাঠাও','Idea':'আইডিয়া','Bug':'সমস্যা','Your message (500 characters max)':'আপনার কথা (সর্বোচ্চ ৫০০ অক্ষর)',
 'Fishing':'মাছ ধরা','Laser':'লেজার','Bubbles':'বুদবুদ','Mouse':'ইঁদুর','Pet':'আদর','Play while you wait · pick a game':'অপেক্ষার সময় খেলো · একটা গেম বাছো',
 'Tap the fish to catch them. Gold fish = 5 points!':'মাছে ট্যাপ করে ধরো। সোনালি মাছ = ৫ পয়েন্ট!','Tap to move the red dot. Tease the cat and make it pounce!':'ট্যাপ করে লাল বিন্দু সরাও। বিড়ালকে খেপিয়ে ঝাঁপ দেওয়াও!','Tap bubbles to pop them. Small and golden ones score more.':'বুদবুদে ট্যাপ করে ফাটাও। ছোট ও সোনালি বুদবুদে বেশি পয়েন্ট।','Tap each mouse the moment it pops out. Faster is better!':'ইঁদুর উঁকি দিলেই ট্যাপ করো। যত দ্রুত, তত ভালো!','Tap or stroke the cat to make it purr. Fill the bar!':'বিড়ালকে ট্যাপ বা আদর করে ঘড়ঘড় করাও। বারটা ভরাও!',
-'Catches':'ধরা','Popped':'ফাটানো','Caught':'ধরা','Last':'শেষ','Purr level':'ঘড়ঘড় মাত্রা','Score':'স্কোর','Combo':'কম্বো','Best':'সেরা','Saved friend codes':'সংরক্ষিত বন্ধুর কোড','🔔 Sound: ':'🔔 শব্দ: ','On':'চালু','Off':'বন্ধ','Disappearing: ':'অদৃশ্য মেসেজ: ',
+'Games':'গেম','Other games':'অন্য গেম','Catches':'ধরা','Popped':'ফাটানো','Caught':'ধরা','Last':'শেষ','Purr level':'ঘড়ঘড় মাত্রা','Score':'স্কোর','Combo':'কম্বো','Best':'সেরা','Saved friend codes':'সংরক্ষিত বন্ধুর কোড','🔔 Sound: ':'🔔 শব্দ: ','On':'চালু','Off':'বন্ধ','Disappearing: ':'অদৃশ্য মেসেজ: ',
 'Messages now vanish after':'এখন মেসেজ মিলিয়ে যাবে','seconds.':'সেকেন্ড পরে।','Disappearing messages are off.':'অদৃশ্য মেসেজ বন্ধ।',
 'Connecting… try again in a moment.':'সংযোগ হচ্ছে… একটু পরে চেষ্টা করো।','Enter the 6-character code.':'৬ অক্ষরের কোড লেখো।','Code copied':'কোড কপি হয়েছে','Select and copy the code.':'কোডটা নিজে কপি করো।','Pick up to 3.':'সর্বোচ্চ ৩টি বাছো।',
 'Allow microphone access to send voice messages.':'ভয়েস পাঠাতে মাইকের অনুমতি দাও।','Voice messages aren’t supported on this browser.':'এই ব্রাউজারে ভয়েস মেসেজ চলে না।','Too short. Hold on a little longer.':'খুব ছোট। আরেকটু রেকর্ড করো।','That recording is too long.':'রেকর্ডিং অনেক বড়।','Could not play this audio.':'অডিও বাজানো গেল না।',
@@ -359,7 +367,7 @@ const vv=window.visualViewport;
 function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');window.scrollTo(0,0);sc()}
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
-const show=id=>['home','wait','chat'].forEach(v=>$('#'+v).hidden=v!==id);
+const show=id=>{['home','wait','chat'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait')};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=L(t);document.body.append(e);setTimeout(()=>e.remove(),2800)}
 const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('Connecting… try again in a moment.')};
 function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onmessage=e=>handle(JSON.parse(e.data));ws.onclose=()=>{if(live)endChat(false);setTimeout(connect,1500)}}
@@ -403,10 +411,11 @@ log.addEventListener('touchstart',e=>{sb=e.target.closest('.bub');sx=e.touches[0
 log.addEventListener('touchmove',e=>{if(!sb)return;dx=e.touches[0].clientX-sx;if(Math.abs(e.touches[0].clientY-sy)>30)return;if(dx>0)sb.style.transform='translateX('+Math.min(dx,70)+'px)'},{passive:true});
 log.addEventListener('touchend',()=>{if(!sb)return;sb.style.transform='';if(dx>55){setReply(sb.dataset.id);vib(20)}sb=null;dx=0});
 
+function cryCat(){const d=document.createElement('div');d.className='cry';d.innerHTML='<svg viewBox="0 0 120 112" width="74" height="69" aria-hidden="true"><use href="#cat"/><use href="#ex-sad"/><path class="tear" d="M42,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/><path class="tear t2" d="M78,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/></svg>';log.append(d);sc()}
 function endChat(sad){
   live=false;gReset();hideBn();hideTip();clearTimeout(tipT);$('#in').disabled=true;$('#send').disabled=true;$('#mic').disabled=true;$('#typing').textContent='';closePicker();clearReply();closeRec();clearTimeout(idleT);
   sys(sad?'Your chat partner left the conversation.':'Connection lost.');setNext(mode==='random'?'New chat':'Home');
-  if(sad){mood('sad');party('sad','They’re gone','No worries, someone new is waiting.')}
+  if(sad){mood('sad');cryCat()}
 }
 
 /* voice */
@@ -687,11 +696,11 @@ let G=null;
 const GN={ttt:'Tic-Tac-Toe',c4:'Connect Four',rps:'Rock Paper Scissors',chess:'Chess',tod:'Truth or Dare',wc:'Word Chain'};
 const gs=(a,x)=>out({t:'g',d:Object.assign({a,game:G&&G.game},x)});
 function gBody(cls,html){$('#gb').className=cls;$('#gb').innerHTML=html}
-function gStat(t,btns){$('#game').hidden=false;$('#gs').textContent=L(t);$('#ga').innerHTML=(btns||'').replace(/>([^<]+)</g,(m,x)=>'>'+L(x)+'<')}
+function gStat(t,btns){$('#game').hidden=false;$('#gt').textContent=G?GN[G.game]:L('Games');$('#gs').textContent=L(t);$('#ga').innerHTML=(btns||'').replace(/>([^<]+)</g,(m,x)=>'>'+L(x)+'<')}
 function gReset(){if(G)clearInterval(G.tm);G=null;$('#game').hidden=true}
 function gPick(){gBody('pick',Object.entries(GN).map(([k,v])=>'<button data-k="'+k+'">'+v+'</button>').join(''));gStat('Choose a game · they will be asked to join')}
 function gTurn(){gStat(G.turn===G.my?'Your turn':'Their turn')}
-function gEnd(t){G.over=true;clearInterval(G.tm);gStat(t,'<button id="ga1">Play again</button>');vib([40,60,40])}
+function gEnd(t){G.over=true;clearInterval(G.tm);gStat(t,'<button id="ga1">Play again</button><button id="ga2">Other games</button>');vib([40,60,40])}
 const WL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const TT={init(){G.b=Array(9).fill('');G.turn=0},
   draw(w){gBody('ttt',G.b.map((v,i)=>'<button data-i="'+i+'" class="'+v.toLowerCase()+(w&&w.includes(i)?' w':'')+'">'+v+'</button>').join(''))},
@@ -747,14 +756,15 @@ function gStart(game,my){G={game,my,on:true,over:false,turn:0};GM[game].init();G
   if(game==='rps')RP.check();else if(game==='chess')gStat((my?'Their move':'Your move')+' · you are '+(my?'black':'white'));
   else if(game==='tod')gStat('Anyone can draw the next card');else if(game==='wc'){G.tm=setInterval(()=>WCH.tick(),1000);WCH.tick()}else gTurn()}
 function gInvite(game){G={game,my:0,on:false,over:false};gs('invite');gBody('','');gStat('Waiting for them to accept '+GN[game]+'…')}
-$('#gm').onclick=()=>{if(!live)return;if(G)$('#game').hidden=false;else gPick()};
+$('#gm').onclick=()=>{if(!live)return;if(G&&!G.over)$('#game').hidden=false;else{if(G)gReset();gPick()}};
 $('#gx').onclick=()=>{if(G)gs('quit');gReset()};
 $('#gb').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='wci'){e.preventDefault();const b=$('#gb button[data-s]');b&&b.click()}};
 $('#gb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!G){if(b.dataset.k)gInvite(b.dataset.k);return}if(!G.on||G.over)return;GM[G.game].click(b)};
 $('#ga').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;
   if(b.id==='gy'){gs('accept');gStart(G.game,1)}
   else if(b.id==='gn'){gs('decline');gReset()}
-  else if(b.id==='ga1')gInvite(G.game)};
+  else if(b.id==='ga1')gInvite(G.game);
+  else if(b.id==='ga2'){gReset();gPick()}};
 function gRecv(d){
   if(!GM[d.game])return;
   if(d.a==='invite'){G={game:d.game,my:1,on:false,over:false};gBody('','');gStat('They invited you to play '+GN[d.game]+'!','<button id="gy">Play</button><button id="gn">No thanks</button>');vib(25)}
@@ -773,7 +783,7 @@ function handle(m){
       ['#in','#send','#mic'].forEach(s=>$(s).disabled=false);setFr('♡ Friend');$('#fr').classList.remove('pulse');mood('none');
       setWho(mode==='private'?'Private room':'Stranger');setNext(mode==='private'?'Leave':'Next');
       sys(mode==='private'?'Connected. Say hi!':m.tier===0?'Connected with someone from your country. Say hi!':m.tier===1?'Connected with someone from a nearby country. Say hi!':'Connected with someone from another country. Say hi!');
-      sys('Reminder: 18+ only. Never share personal details.');show('chat');vib(25);fit();$('#in').focus();active();break;
+      show('chat');vib(25);fit();$('#in').focus();active();break;
     case 'msg':notify();addMsg(m.id,m.text,'them',m.reply);$('#typing').textContent='';vib(12);out({t:'seen',id:m.id});active();break;
     case 'voice':notify();addVoice(m.id,b64ab(m.data),m.fx,m.dur,'them');vib(12);out({t:'seen',id:m.id});active();break;
     case 'seen':{$$('.seen').forEach(e=>e.remove());const x=msgs[m.id];if(x&&x.who==='me'){const s=document.createElement('div');s.className='seen';s.textContent='Seen';x.r.append(s);mood('happy',1800)}break}
@@ -832,11 +842,7 @@ $('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendM
 $('#in').oninput=()=>{if(live&&Date.now()-typeAt>1500){typeAt=Date.now();out({t:'typing'})}};
 $('#in').onfocus=()=>setTimeout(()=>{fit();sc()},300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-(function(){const b=$('#l3b');if(!b)return;
-  const tilt=e=>{if($('#home').hidden)return;const r=b.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/Math.max(260,innerWidth*.5),y=(e.clientY-(r.top+r.height/2))/Math.max(260,innerHeight*.5);
-    b.style.transform='rotateY('+Math.max(-1,Math.min(1,x))*22+'deg) rotateX('+Math.max(-1,Math.min(1,-y))*18+'deg)'};
-  document.addEventListener('pointermove',tilt);document.addEventListener('pointerleave',()=>{b.style.transform=''});
-  b.addEventListener('click',()=>{b.animate([{transform:b.style.transform||'none'},{transform:'rotateY(360deg)'}],{duration:700,easing:'ease-in-out'});vib(12)})})();
+(function(){const b=$('#bgfx');for(let i=0;i<46;i++){const s=document.createElement('i'),z=1+Math.random()*2;s.className='st';s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--d:'+(2+Math.random()*3)+'s;animation-delay:'+Math.random()*3+'s';b.append(s)}})();
 applyLang();
 fit();connect();
 </script>

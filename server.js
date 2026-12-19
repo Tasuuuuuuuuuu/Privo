@@ -2,7 +2,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const { WebSocketServer } = require('ws');
 const stats = require('./stats');
 
-const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html', '/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png', '/logo.webp']);
+const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html', '/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png']);
 const REPORTS = path.join(__dirname, 'reports.jsonl'), BANF = path.join(__dirname, 'bans.json');
 const SALT = process.env.SALT || 'privo-salt';
 const isBanned = h => stats.isBanned(h);
