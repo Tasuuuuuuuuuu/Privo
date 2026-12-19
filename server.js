@@ -2,7 +2,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const { WebSocketServer } = require('ws');
 const stats = require('./stats');
 
-const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html', '/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png']);
+const FILES = new Set(['/index.html', '/favicon.svg', '/terms.html', '/privacy.html', '/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png', '/logo.webp']);
 const REPORTS = path.join(__dirname, 'reports.jsonl'), BANF = path.join(__dirname, 'bans.json');
 const SALT = process.env.SALT || 'privo-salt';
 const isBanned = h => stats.isBanned(h);
@@ -10,7 +10,7 @@ const ipOf = req => String(req.headers['x-forwarded-for'] || req.socket.remoteAd
 const ihash = req => crypto.createHash('sha256').update(SALT + ipOf(req)).digest('hex').slice(0, 12);
 const repCount = new Map();
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200); return res.end('ok'); }
