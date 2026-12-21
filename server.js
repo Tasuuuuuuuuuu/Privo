@@ -24,8 +24,9 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const wss = new WebSocketServer({ server, maxPayload: 262144 });
+const wss = new WebSocketServer({ server, maxPayload: 1048576 });
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const watchers = new Map(), CODE_RE = /^[A-Z0-9]{6}$/;
 const rooms = new Map(), pool = new Set(), geo = new Map(), pending = new Map();
 const NB = { BD: ['IN', 'NP', 'BT', 'MM', 'LK', 'PK', 'MV'], IN: ['BD', 'NP', 'BT', 'PK', 'LK', 'MM', 'MV'], NP: ['IN', 'BD', 'BT'], BT: ['IN', 'BD', 'NP'], LK: ['IN', 'MV', 'BD'], PK: ['IN', 'AF', 'IR'], MM: ['BD', 'IN', 'TH'], MV: ['LK', 'IN'] };
 const EMOJI = new Set(['❤️', '😂', '😮', '😢', '👍']);
@@ -70,6 +71,7 @@ function allowed(a, b, now) {
   if (!!a.wf !== !!b.wf) return false;
   if ((a.blk && a.blk.has(b.ih)) || (b.blk && b.blk.has(a.ih))) return false;
   const w = Math.max(now - a.since, now - b.since);
+  if ((a.topic || b.topic) && w < 15000 && shared(a, b) === 0) return false;
   const bdOk = x => x.cc === 'BD' || (x.cc === 'XX' && w > 12000);
   if (a.scope === 'bd' && !bdOk(b)) return false;
   if (b.scope === 'bd' && !bdOk(a)) return false;
@@ -97,10 +99,12 @@ function pair(a, b, mode) {
   const tier = mode === 'random' ? tierOf(a, b) : 0;
   a.pairAt = b.pairAt = Date.now(); stats.inc(mode === 'random' ? 'matches' : 'private');
   if (mode === 'random') { stats.inc('tier' + tier); if (wantMet(a, b)) stats.inc('met'); if (wantMet(b, a)) stats.inc('met'); if (a.want !== 'any') stats.inc('asked'); if (b.want !== 'any') stats.inc('asked'); }
-  send(a, { t: 'matched', mode, tier, met: wantMet(a, b) });
-  send(b, { t: 'matched', mode, tier, met: wantMet(b, a) });
+  const common = (a.tags || []).filter(t => (b.tags || []).includes(t));
+  send(a, { t: 'matched', mode, tier, met: wantMet(a, b), common });
+  send(b, { t: 'matched', mode, tier, met: wantMet(b, a), common });
 }
 
+function unwatch(w) { (w.codes || []).forEach(c => { const set = watchers.get(c); if (set) { set.delete(w); if (!set.size) watchers.delete(c); } }); w.codes = []; }
 function detach(c) {
   pool.delete(c);
   if (c.room) { if (rooms.get(c.room) === c) rooms.delete(c.room); c.room = null; }
@@ -131,9 +135,10 @@ wss.on('connection', (ws, req) => {
         detach(ws);
         ws.me = ['m', 'f', 'o'].includes(m.me) ? m.me : 'o';
         ws.want = 'any'; ws.pref = Math.random() < 0.5;
-        ws.wf = m.wf === true && ws.me === 'f'; if (ws.wf) stats.inc('wf'); ws.scope = m.scope === 'bd' ? 'bd' : 'world';
+        ws.wf = false; ws.scope = m.scope === 'bd' ? 'bd' : 'world';
         ws.strict = Math.random() < 0.5; ws.since = Date.now();
         ws.tags = Array.isArray(m.tags) ? m.tags.slice(0, 3).map(t => String(t).slice(0, 12)) : [];
+        ws.topic = m.topic === true && ws.tags.length > 0; if (ws.topic) stats.inc('topic');
         stats.inc('g.' + ws.me); stats.inc('sc.' + ws.scope); ws.tags.forEach(t => stats.inc('tag.' + t));
         pool.add(ws); send(ws, { t: 'searching' }); match(); break;
       case 'create': {
@@ -166,11 +171,11 @@ wss.on('connection', (ws, req) => {
       }
       case 'react': if (ws.peer && EMOJI.has(m.emoji)) stats.inc('react'); if (ws.peer && EMOJI.has(m.emoji)) send(ws.peer, { t: 'react', id: clean(m.id, 24), emoji: m.emoji }); break;
       case 'voice': {
-        if (!ws.peer || typeof m.data !== 'string' || m.data.length > 200000) break;
+        if (!ws.peer || typeof m.data !== 'string' || m.data.length > 700000) break;
         if (!ws.vok) { send(ws, { t: 'vneed' }); break; }
         if (!allow(ws)) { send(ws, { t: 'slow' }); break; }
         const fx = ['none', 'chipmunk', 'deep', 'robot', 'echo'].includes(m.fx) ? m.fx : 'none';
-        send(ws.peer, { t: 'voice', id: clean(m.id, 24), data: m.data, mime: clean(m.mime, 40), fx, dur: Math.min(45, Number(m.dur) || 0) }); stats.inc('voice'); stats.inc('fx.' + fx); break;
+        send(ws.peer, { t: 'voice', id: clean(m.id, 24), data: m.data, mime: clean(m.mime, 40), fx, dur: Math.min(65, Number(m.dur) || 0) }); stats.inc('voice'); stats.inc('fx.' + fx); break;
       }
       case 'vreq': if (ws.peer && !ws.vok && allow(ws)) send(ws.peer, { t: 'vreq' }); break;
       case 'vgrant': if (ws.peer) { ws.peer.vok = true; send(ws.peer, { t: 'vgrant' }); } break;
@@ -181,7 +186,7 @@ wss.on('connection', (ws, req) => {
       case 'friend': {
         if (!ws.peer) break;
         ws.fr = true;
-        if (ws.peer.fr) { stats.inc('friends'); send(ws, { t: 'friend', code: ws.pc }); send(ws.peer, { t: 'friend', code: ws.pc }); }
+        if (ws.peer.fr) { stats.inc('friends'); pairCodes.set(ws.pc, Date.now() + 400 * 864e5); send(ws, { t: 'friend', code: ws.pc }); send(ws.peer, { t: 'friend', code: ws.pc }); }
         else { send(ws, { t: 'friendwait' }); send(ws.peer, { t: 'friendask' }); }
         break;
       }
@@ -221,10 +226,35 @@ wss.on('connection', (ws, req) => {
         else { send(ws, { t: 'again_wait' }); send(other, { t: 'again_ask' }); }
         break;
       }
+      case 'watch': {
+        unwatch(ws);
+        const list = (Array.isArray(m.codes) ? m.codes : []).map(c => String(c).toUpperCase()).filter(c => CODE_RE.test(c)).slice(0, 50);
+        ws.codes = list;
+        list.forEach(c => { if (!watchers.has(c)) watchers.set(c, new Set()); watchers.get(c).add(ws); pairCodes.set(c, Date.now() + 400 * 864e5); });
+        break;
+      }
+      case 'presence': {
+        const out = {};
+        (Array.isArray(m.codes) ? m.codes : []).slice(0, 50).forEach(raw => {
+          const c = String(raw).toUpperCase(); if (!CODE_RE.test(c)) return;
+          const others = [...(watchers.get(c) || [])].filter(w => w !== ws && w.readyState === 1);
+          out[c] = !others.length ? 'off' : others.some(w => !w.peer) ? 'online' : 'chat';
+        });
+        send(ws, { t: 'presence', m: out }); break;
+      }
+      case 'invite': {
+        const c = String(m.code || '').toUpperCase(); if (!CODE_RE.test(c) || !(ws.codes || []).includes(c) || !allow(ws)) break;
+        (watchers.get(c) || []).forEach(w => { if (w !== ws && w.readyState === 1 && !w.peer) send(w, { t: 'invited', code: c }); });
+        break;
+      }
+      case 'topics': {
+        const counts = {}; pool.forEach(w => { if (w.topic) (w.tags || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }); });
+        send(ws, { t: 'topics', m: counts }); break;
+      }
       case 'leave': detach(ws); break;
     }
   });
-  ws.on('close', () => { detach(ws); broadcastOnline(); });
+  ws.on('close', () => { unwatch(ws); detach(ws); broadcastOnline(); });
   ws.on('error', () => {});
 });
 
