@@ -270,6 +270,12 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 .fcr{display:flex;gap:8px;width:100%;margin-top:6px}.fcr button{flex:1;padding:11px;border-radius:14px;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line)}.fcr .pri{background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;border:0}
 .invb{display:block;width:100%;margin-top:8px;background:none;color:#ff5c6c;font-size:12px;font-weight:700;padding:6px}
 .fit .fnote{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+
+#fr.frb{width:38px;height:38px;padding:0;justify-content:center;border-radius:12px;gap:0}#fr.frb #frl{display:none}#fr.frb svg{width:20px;height:20px}
+#fr.sent{opacity:.65}#fr.done{background:linear-gradient(135deg,var(--green),#18b5d6);color:#06261c}
+.fcard{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;text-align:left;width:min(100%,290px);padding:8px 11px;border-radius:14px;margin:2px 0;box-shadow:0 6px 18px -10px rgba(79,107,255,.6)}
+.fcard .fcic{grid-row:1/3;width:32px;height:32px}.fcard .fcic svg{width:17px;height:17px}.fcard b{font-size:13px}.fcard p{font-size:11.5px;line-height:1.35}
+.fcard .fcr{grid-column:1/-1;margin-top:5px;gap:6px}.fcard .fcr button{padding:7px 10px;font-size:12px;border-radius:11px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -593,7 +599,7 @@ function friendCard(kind){
   else if(kind==='sent'){t.textContent=L('Friend request sent');p.textContent=L('Waiting for them to accept…')}
   else{t.textContent=L('You are friends now!');p.textContent=L('Pick a name so you can find them later.')}
   fcard.append(ic,t,p);if(row.children.length)fcard.append(row);sc()}
-function revealFriend(){if(!live||mode!=='random')return;friendCard('offer')}
+function revealFriend(){if(!live||mode!=='random')return;$('#fr').hidden=false;$('#fr').classList.add('pop');friendCard('offer')}
 function maybeTip(){if(tipSeen||!live||mode!=='random')return;tipSeen=true;try{localStorage.setItem('pv-tip','1')}catch{}$('#tip').hidden=false;$('#fr').classList.add('pulse');setTimeout(hideTip,10000)}
 function askConfirm(title,text,yes,cb){$('#cft').textContent=L(title);$('#cfp').textContent=L(text);$('#cfy').textContent=L(yes);$('#cf').hidden=false;
   const close=()=>{$('#cf').hidden=true};$('#cfn').onclick=close;$('#cfy').onclick=()=>{close();cb()};$('#cf').onclick=e=>{if(e.target.id==='cf')close()}}
@@ -601,7 +607,7 @@ function askConfirm(title,text,yes,cb){$('#cft').textContent=L(title);$('#cfp').
 const TITLE=document.title;
 let unread=0,sndOn=true,AC2,nxK='Next',frK='Friend',whK='Stranger';try{sndOn=localStorage.getItem('pv-snd')!=='0'}catch{}
 function setNext(k){nxK=k;$('#next').textContent=L(k)}
-function setFr(k){frK=k;$('#frl').textContent=L(k)}
+function setFr(k){frK=k;$('#frl').textContent=L(k);const b=$('#fr');b.classList.toggle('sent',k==='Requested');b.classList.toggle('done',k==='Friends');b.setAttribute('aria-label',L(k))}
 function setWho(k){whK=k;$('#who').textContent=L(k)}
 function blip(){if(!sndOn)return;try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();const o=AC2.createOscillator(),g=AC2.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(AC2.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC2.currentTime+.2);o.stop(AC2.currentTime+.22)}catch{}}
 function notify(){blip();if(document.hidden){unread++;document.title='('+unread+') '+TITLE}}
@@ -812,7 +818,7 @@ function showInvite(code){const f=getFr().find(x=>x.c===code);notify();$('#invt'
 function askFriendName(code){$('#fnn').value='';$('#fnc').textContent=code.slice(0,3)+'-'+code.slice(3);$('#fnm').hidden=false;
   $('#fncc').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Copied')}catch{}};
   $('#fns').onclick=()=>{saveFriend(code,$('#fnn').value.trim()||'Friend');$('#fnm').hidden=true;toast('Friend saved.');party('happy','You are friends now!','Find them in your Friends list.')}}
-function showTyping(){const t=$('#typing');if(!t.firstChild)t.innerHTML='<span class="tyo"></span><span class="tyt"></span><span class="tdots"><b></b><b></b><b></b></span>';t.querySelector('.tyt').textContent=L('Stranger typing')}
+function showTyping(){const t=$('#typing');if(!t.firstChild)t.innerHTML='<span class="tyt"></span><span class="tdots"><b></b><b></b><b></b></span>';t.querySelector('.tyt').textContent=L('Stranger typing')}
 $('#frsb').onclick=()=>show('frs');$('#frback').onclick=()=>show('land');
 $('#xit').onclick=()=>askConfirm('Exit this chat?','The chat will end for both of you and you will go back home.','Exit',()=>{out({t:'leave'});live=false;gReset();hideBn();hideTip();clearTimeout(tipT);closeRec();['#in','#send','#mic'].forEach(s=>$(s).disabled=true);show('land')});
 (function(){try{if(localStorage.getItem('pv-age')==='1')$('#ok').checked=true}catch{}$('#ok').addEventListener('change',()=>{try{localStorage.setItem('pv-age',$('#ok').checked?'1':'0')}catch{}})})();
@@ -954,7 +960,7 @@ function handle(m){
     case 'typing':showTyping();clearTimeout(typeT);typeT=setTimeout(()=>$('#typing').textContent='',2000);break;
     case 'blocked':{const x=msgs[m.id];if(x){x.r.remove();delete msgs[m.id]}toast(m.why==='abuse'?'Please keep it respectful.':m.why==='number'?'Phone numbers can’t be shared.':m.why==='link'?'Links can’t be shared.':'Social media handles can’t be shared.');break}
     case 'friendwait':setFr('Requested');friendCard('sent');break;
-    case 'friendask':notify();friendCard('ask');break;
+    case 'friendask':notify();$('#fr').hidden=false;$('#fr').classList.add('pop');friendCard('ask');break;
     case 'vreq':notify();banner('🎙 They want to send you a voice message',[{l:'Allow',fn:()=>{out({t:'vgrant'});sys('You allowed voice messages.')}},{l:'No thanks',fn:()=>out({t:'vdeny'})}]);break;
     case 'vgrant':vok=true;vPend=false;sys('They allowed voice messages. Tap the mic to record.');toast('Voice allowed. Tap the mic to record.');break;
     case 'vdeny':vPend=false;sys('They prefer text for now.');toast('They prefer text only for now.');break;
@@ -1001,7 +1007,7 @@ $('#mn').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
 $('#menu').addEventListener('click',()=>{$('#menu').hidden=true});
 document.addEventListener('click',()=>{$('#menu').hidden=true;$('#thm').hidden=true});
 $('#tipx').onclick=hideTip;
-$('#fr').onclick=()=>live&&out({t:'friend'});
+$('#fr').onclick=()=>{if(!live||frK==='Friends')return;out({t:'friend'})};
 $('#tm').onclick=()=>{if(!live)return;timerSec=timerSec===0?15:timerSec===15?60:0;out({t:'timer',sec:timerSec});tmLabel();sys(timerSec?L('Messages now vanish after')+' '+timerSec+' '+L('seconds.'):'Disappearing messages are off.')};
 $('#report').onclick=()=>{if(live&&confirm(L('Report this person and end the chat?'))){out({t:'report'});live=false;['#in','#send','#mic'].forEach(s=>$(s).disabled=true);sys('You reported this chat.');setNext(mode==='random'?'New chat':'Home')}};
 
