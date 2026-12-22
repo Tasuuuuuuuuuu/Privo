@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d1c"><link rel="apple-touch-icon" href="/icon-192.png">
 <style>
-:root{--bg:#f4efe8;--card:rgba(255,255,255,.75);--text:#1d1a2b;--muted:#6d6882;--line:rgba(60,50,110,.13);--blue:#4f6bff;--pink:#ff5c93;--green:#2fd39a;--gold:#ffc766;--g1:#8aa0ff;--g2:#ffa6c4;--wall:#2b2f8f;color-scheme:light}
+:root{--ctaBg:linear-gradient(100deg,var(--blue),var(--pink));--ctaT:#fff;--mineBg:linear-gradient(110deg,var(--blue),var(--pink));--mineT:#fff;--sendBg:linear-gradient(135deg,var(--green),#18b5d6);--sendT:#fff;--hl:var(--blue);--bg:#f4efe8;--card:rgba(255,255,255,.75);--text:#1d1a2b;--muted:#6d6882;--line:rgba(60,50,110,.13);--blue:#4f6bff;--pink:#ff5c93;--green:#2fd39a;--gold:#ffc766;--g1:#8aa0ff;--g2:#ffa6c4;--wall:#2b2f8f;color-scheme:light}
 :root[data-theme=amoled]{--bg:#000;--card:rgba(255,255,255,.06);--text:#f4f4f6;--muted:#8b8b99;--line:rgba(255,255,255,.1);--blue:#8a7bff;--g1:#18205a;--g2:#4a1030;--wall:#0b0f33;color-scheme:dark}
 :root[data-theme=ocean]{--bg:#06182b;--card:rgba(120,190,255,.09);--text:#e8f4ff;--muted:#8fb0c9;--line:rgba(140,200,255,.16);--blue:#2aa8ff;--pink:#19d3c5;--g1:#0e5fa8;--g2:#0aa39a;--wall:#0a3a66;color-scheme:dark}
 :root[data-theme=sunset]{--bg:#1d0f17;--card:rgba(255,160,120,.08);--text:#fff1ea;--muted:#c79a8c;--line:rgba(255,170,130,.18);--blue:#ff7a3d;--pink:#ff3d81;--g1:#b3401a;--g2:#a8195b;--wall:#5a1d2e;color-scheme:dark}
@@ -26,7 +26,7 @@
 #gb.chess{grid-template-columns:repeat(8,1fr);width:min(100%,320px);gap:0;border-radius:8px;overflow:hidden}#gb.chess button{aspect-ratio:1;position:relative;display:grid;place-items:center;font-size:24px;padding:0}
 .lt{background:#f0d9b5}.dk{background:#b58863}.sel{outline:3px solid var(--gold);outline-offset:-3px}.mv::after{content:"";width:34%;height:34%;border-radius:50%;background:rgba(47,211,154,.85);position:absolute}
 .pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}.pb{color:#1b1730}
-:root[data-theme=dark]{--bg:#0b0d1c;--card:rgba(255,255,255,.07);--text:#f1f0fb;--muted:#9a98b8;--line:rgba(255,255,255,.12);--g1:#3a4bd6;--g2:#b02f68;--wall:#1b1f66;color-scheme:dark}
+:root[data-theme=dark]{--bg:#14122e;--ctaBg:#ffc766;--ctaT:#14122e;--mineBg:#ffc766;--mineT:#14122e;--sendBg:#ffc766;--sendT:#14122e;--hl:#ffc766;--bg:#0b0d1c;--card:rgba(255,255,255,.07);--text:#f1f0fb;--muted:#9a98b8;--line:rgba(255,255,255,.12);--g1:#3a4bd6;--g2:#b02f68;--wall:#1b1f66;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -49,7 +49,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
 .hero>svg{filter:drop-shadow(0 12px 20px rgba(255,140,60,.35));animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 h1{font-size:clamp(26px,7.5vw,32px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin-top:10px}
-h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{background:linear-gradient(90deg,var(--hl),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:14px;margin-top:6px}
 .card{padding:14px;margin-top:16px;text-align:left}
 .lab{font-size:12px;color:var(--muted);margin:2px 0 6px}
@@ -60,7 +60,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 .consent input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .btn{display:block;width:100%;border-radius:16px;padding:15px;font-weight:700;font-size:15px;transition:transform .12s,opacity .2s}
 .btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
-.btn.main{background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;box-shadow:0 10px 24px -8px rgba(255,92,147,.6)}
+.btn.main{background:var(--ctaBg);color:var(--ctaT);box-shadow:0 10px 24px -8px rgba(255,92,147,.6)}
 .btn.ghost{background:var(--card);border:1px solid var(--line);margin-top:8px}
 .row{display:flex;gap:8px;margin-top:8px}
 .row input{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
@@ -93,7 +93,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 .mrow.me{align-self:flex-end;align-items:flex-end}.mrow.them{align-self:flex-start;align-items:flex-start}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .bub{padding:10px 14px;border-radius:19px;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;touch-action:pan-y;transition:transform .15s;user-select:none;-webkit-user-select:none}
-.me .bub{background:linear-gradient(110deg,var(--blue),var(--pink));color:#fff;border-bottom-right-radius:6px}
+.me .bub{background:var(--mineBg);color:var(--mineT);border-bottom-right-radius:6px}
 .them .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
 .quote{font-size:12px;opacity:.85;border-left:3px solid var(--gold);padding:2px 8px;margin-bottom:5px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 .rx:empty{display:none}.rx{display:flex;gap:3px;margin-top:-6px;position:relative;z-index:1;padding:0 6px}
@@ -111,7 +111,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-backgr
 .next{padding:11px 15px;border-radius:18px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px}
 .ice{width:38px;height:38px;border-radius:50%;background:none;font-size:18px;color:var(--gold)}
 #in{flex:1;min-width:0;border:0;background:none;padding:10px 4px;font-size:16px;outline:0}
-.send{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),#18b5d6);display:grid;place-items:center}
+.send{width:44px;height:44px;border-radius:50%;background:var(--sendBg);color:var(--sendT);display:grid;place-items:center}
 .send:disabled{opacity:.35}
 .ov{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,12,30,.72);backdrop-filter:blur(8px);animation:fade .3s;color:#fff;text-align:center;padding:20px;overflow:hidden}
 @keyframes fade{from{opacity:0}}
@@ -276,6 +276,23 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 .fcard{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;text-align:left;width:min(100%,290px);padding:8px 11px;border-radius:14px;margin:2px 0;box-shadow:0 6px 18px -10px rgba(79,107,255,.6)}
 .fcard .fcic{grid-row:1/3;width:32px;height:32px}.fcard .fcic svg{width:17px;height:17px}.fcard b{font-size:13px}.fcard p{font-size:11.5px;line-height:1.35}
 .fcard .fcr{grid-column:1/-1;margin-top:5px;gap:6px}.fcard .fcr button{padding:7px 10px;font-size:12px;border-radius:11px}
+
+.story{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:6px 2px;min-height:0}
+.story .newp{margin-bottom:0}.fl{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(255,140,60,.35))}
+.sh1{font-size:clamp(38px,12vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:0}.story .sub{font-size:17px;margin:0;text-align:left}
+.story .onl{margin:0}.sbot{display:flex;flex-direction:column;gap:6px;padding-bottom:10px}
+.bigcta{padding:20px;font-size:19px;border-radius:28px;margin-top:0!important;box-shadow:0 14px 30px -12px rgba(255,199,102,.55)}
+.tl{background:none;color:var(--muted);font-weight:600;padding:10px;text-align:center;width:100%;font-size:14px}.mini{text-align:center;font-size:12px;color:var(--muted);margin:0}
+.prog{display:flex;gap:5px;padding:2px 0 6px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}.prog i.on{background:var(--gold)}
+.stp{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:6px 1px 14px}.cnt{font-size:13px;color:var(--muted);margin:14px 0 4px}
+.q{font-size:clamp(28px,8.6vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 0 20px}
+.bigs{display:grid;gap:12px}.bigs button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:18px 20px;border-radius:24px;background:var(--card);border:2px solid var(--line);text-align:left;transition:.15s}
+.bigs button b{font-size:21px;font-weight:800}.bigs button small{font-size:13px;font-weight:500;color:var(--muted)}.bigs button:active{transform:scale(.98)}
+.bigs button[aria-pressed=true]{border-color:var(--gold);background:rgba(255,199,102,.12)}
+#how{margin-bottom:12px}#topics{margin-bottom:6px}.bigc{margin:10px 0 14px}.stp #random{margin-top:0}
+.bar.glass{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;backdrop-filter:none;-webkit-backdrop-filter:none;margin-top:6px}
+.bub{padding:11px 16px;border-radius:22px;font-size:16px}.me .bub{border-bottom-right-radius:8px}.them .bub{border-bottom-left-radius:8px}
+.compose{padding:6px 6px 6px 8px;border-radius:30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -308,43 +325,35 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 <div class="app">
 <section class="view" id="land">
   <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="frsb" aria-label="Friends"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.5 2.2 3.5 5.2"/></svg></button><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><div id="thm" class="menu glass" hidden></div></div></div></div>
-  <div class="hero">
-    <div class="card glass land">
-      <div class="newp" id="newp" role="note"><b>NEW</b><span>Play games with strangers</span><i id="newx" aria-label="Dismiss" role="button">✕</i></div>
-      <svg width="62" height="58"><use href="#cat"/></svg>
-      <p class="bname">Privo</p>
-      <h1 data-k="h1">Behind the mask,<br><span>say what you mean</span></h1>
-      <p class="sub" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
-      <p class="onl"><i class="dot"></i><b class="on">…</b><span>online now</span></p>
-      <div class="cta"><button class="btn main" id="go">Start chatting</button><button class="arrow" id="go2" aria-label="Start chatting">→</button></div>
-      <button class="btn orange ghost" id="goCode">Have a friend code? Join</button>
-      <div style="text-align:center"><span class="zh">🔒 Zero history</span></div>
-      <ul class="checks"><li>No signup, no profile</li><li>Chats are temporary</li><li>Deleted when you leave</li></ul>
-      <p class="note" data-k="landnote">We keep no chat history.</p>
-    </div>
+  <div class="story">
+    <div class="newp" id="newp" role="note"><b>NEW</b><span>Play games with strangers</span><i id="newx" aria-label="Dismiss" role="button">✕</i></div>
+    <svg class="fl" width="70" height="65"><use href="#cat"/></svg>
+    <h1 class="sh1" data-k="h1">Ready to meet<br><span>someone new?</span></h1>
+    <p class="sub" data-k="sub">No signup. Chats vanish when you leave.</p>
+    <p class="onl"><i class="dot"></i><b class="on">…</b><span>online now</span></p>
+  </div>
+  <div class="sbot">
+    <button class="btn main bigcta" id="go">Let’s start →</button>
+    <button class="tl" id="goCode">Have a friend code? Join</button>
+    <p class="mini">No signup · Text &amp; voice · Zero history</p>
     <p class="legal" data-k="legal">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
   </div>
 </section>
 
 <section class="view" id="home" hidden>
   <div class="top"><button class="icon" id="back" aria-label="Back">←</button><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
-  <div class="hero">
-    <h2 class="h2" data-k="setupT">Set up your chat</h2>
-    <p class="sub" data-k="setupS">Two quick choices, then you are in.</p>
-    <div class="card glass">
-      <p class="lab">I am</p>
-      <div class="seg two" id="me"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button></div>
-      <p class="lab">Connect with</p>
-      <div class="seg two" id="scope"><button data-v="bd" aria-pressed="false">🇧🇩 Bangladesh</button><button data-v="world" aria-pressed="false">🌍 Worldwide</button></div>
-      <button class="mbi" id="mbi" aria-expanded="false"><span class="plus">＋</span><span id="mbil">Match by interest</span></button>
-      <div id="topics" hidden><p class="lab">Pick up to 3. Numbers show how many people are waiting now.</p><div class="tags" id="tags"></div></div>
-      <label class="consent"><input type="checkbox" id="ok"><span data-k="consent">I am <b>18 or older</b>. I'll stay respectful: no harassment, sexual content, spam, numbers, links or personal details.</span></label>
-      <button class="btn main" id="random" disabled>Chat with a stranger</button>
-      <button class="btn orange ghost" id="priv" disabled>Join with a code</button>
-      <div id="panel" hidden><button class="btn green" id="create">Create a new code</button><div class="row"><input id="code" maxlength="8" placeholder="Enter a code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">Join</button></div></div>
-    </div>
-    <div class="chips"><span>Zero history</span><span>Text and voice</span><span>Voice effects</span></div>
-    <p class="sub" data-k="hint" style="font-size:12px">Bangladesh connects you only with people in Bangladesh. Worldwide connects you fast, preferring your own country.</p>
+  <div class="prog" id="prog"><i class="on"></i><i></i><i></i></div>
+  <div class="stp" id="st1"><p class="cnt">1 of 3</p><h2 class="q" data-k="q1">Who are you?</h2>
+    <div class="bigs" id="me"><button data-v="m" aria-pressed="false"><b>Male</b></button><button data-v="f" aria-pressed="false"><b>Female</b></button></div></div>
+  <div class="stp" id="st2" hidden><p class="cnt">2 of 3</p><h2 class="q" data-k="q2">Where should they be from?</h2>
+    <div class="bigs" id="scope"><button data-v="bd" aria-pressed="false"><b>🇧🇩 Bangladesh</b><small>People in Bangladesh only</small></button><button data-v="world" aria-pressed="false"><b>🌍 Worldwide</b><small>Anyone, anywhere. Your country first.</small></button></div></div>
+  <div class="stp" id="st3" hidden><p class="cnt">3 of 3</p><h2 class="q" data-k="q3">What do you feel like talking about?</h2>
+    <div class="bigs" id="how"><button id="anyb" aria-pressed="true"><b>Anything</b><small>Meet whoever is next</small></button><button id="mbi" aria-pressed="false" aria-expanded="false"><b id="mbil">Pick topics</b><small>See who is waiting on each topic</small></button></div>
+    <div id="topics" hidden><p class="lab">Pick up to 3. Numbers show how many people are waiting now.</p><div class="tags" id="tags"></div></div>
+    <label class="consent bigc"><input type="checkbox" id="ok"><span data-k="consent">I am <b>18 or older</b>.</span></label>
+    <button class="btn main bigcta" id="random" disabled>Start chatting</button>
+    <button class="tl" id="priv">Have a friend code? Join</button>
+    <div id="panel" hidden><button class="btn green" id="create">Create a new code</button><div class="row"><input id="code" maxlength="8" placeholder="Enter a code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">Join</button></div></div>
   </div>
 </section>
 
@@ -378,7 +387,7 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 </section>
 
 <section class="view" id="chat" hidden>
-  <div class="bar glass"><div class="avatar"><svg viewBox="0 0 120 112" width="32" height="30"><use href="#cat"/><use id="ex" href="#ex-none"/></svg></div><div class="grow"><b id="who">Stranger</b><span class="pill" style="padding:0"><i class="dot"></i><span class="on">…</span> online</span></div><button class="frb" id="fr" aria-label="Send a friend request" hidden><svg class="fi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3.1-6 7-6 1.4 0 2.6.3 3.7.9"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4M16 17h4"/></svg><span id="frl">Friend</span></button><div class="mw"><button class="hbtn" id="mn" aria-label="More options">⋯</button><div id="menu" class="menu glass" hidden><button id="xit" class="mit danger"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></i><span><b>Exit chat</b><small>Leave and go back home</small></span></button><div class="msep"></div><button id="tm" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg></i><span><b>Disappearing messages</b><small>Messages vanish after a set time</small></span><em id="tmv">Off</em></button><button id="snd" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Sound</b><small>Beep for new messages</small></span><em id="sndv">On</em></button><button id="th2" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/></svg></i><span><b>Theme</b><small>Tap to switch</small></span><em id="thv">Midnight</em></button><div class="msep"></div><button id="blk" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></i><span><b>Block</b><small>Never match with them again</small></span></button><button id="report" class="mit danger"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>Report</b><small>End chat and flag this person</small></span></button></div></div></div>
+  <div class="bar glass"><button class="icon" id="cx" aria-label="Exit chat" style="width:34px;height:34px;flex:none;font-size:20px">‹</button><div class="avatar"><svg viewBox="0 0 120 112" width="32" height="30"><use href="#cat"/><use id="ex" href="#ex-none"/></svg></div><div class="grow"><b id="who">Stranger</b><span class="pill" style="padding:0"><i class="dot"></i><span class="on">…</span> online</span></div><button class="frb" id="fr" aria-label="Send a friend request" hidden><svg class="fi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3.1-6 7-6 1.4 0 2.6.3 3.7.9"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4M16 17h4"/></svg><span id="frl">Friend</span></button><div class="mw"><button class="hbtn" id="mn" aria-label="More options">⋯</button><div id="menu" class="menu glass" hidden><button id="xit" class="mit danger"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></i><span><b>Exit chat</b><small>Leave and go back home</small></span></button><div class="msep"></div><button id="tm" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg></i><span><b>Disappearing messages</b><small>Messages vanish after a set time</small></span><em id="tmv">Off</em></button><button id="snd" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Sound</b><small>Beep for new messages</small></span><em id="sndv">On</em></button><button id="th2" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/></svg></i><span><b>Theme</b><small>Tap to switch</small></span><em id="thv">Midnight</em></button><div class="msep"></div><button id="blk" class="mit"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></i><span><b>Block</b><small>Never match with them again</small></span></button><button id="report" class="mit danger"><i class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>Report</b><small>End chat and flag this person</small></span></button></div></div></div>
   <div id="tip" hidden><span data-k="tip"></span><br><button id="tipx">Got it</button></div>
   <div id="bn" class="glass" hidden></div>
   <div id="log" aria-live="polite"></div>
@@ -386,7 +395,7 @@ body.waiting .bgfx{opacity:1;visibility:visible}
   <div id="game" class="glass" hidden><div class="gh"><b id="gt">Games</b><span id="gs"></span><button id="gx" aria-label="Close game">✕</button></div><div id="gb"></div><div id="ga"></div></div>
   <div id="vrec" class="glass" hidden><div class="fxrow" id="fxs"></div><div class="vact"><span class="t" id="vt"></span><button class="stp" id="vstop">■ Stop</button><button id="vp" hidden>▶ Preview</button><button id="vc">Discard</button><button class="go" id="vs" hidden>Send</button></div></div>
   <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
-  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.4c-2.4 0-4 2.6-4.5 6.6-.3 2.4.7 3.9 2.3 3.9 1.3 0 2.2-1 3.6-2.3.6-.6 1-.8 2-.8h4c1 0 1.4.2 2 .8 1.4 1.3 2.3 2.3 3.6 2.3 1.6 0 2.6-1.5 2.3-3.9-.5-4-2.1-6.6-4.5-6.6-1.2 0-2 .6-3.6.6h-4c-1.6 0-2.4-.6-3.2-.6z"/><path d="M7.4 10.4v3M5.9 11.9h3"/><circle cx="16.3" cy="10.9" r=".7"/><circle cx="14.9" cy="12.4" r=".7"/><circle cx="17.7" cy="12.4" r=".7"/><circle cx="16.3" cy="13.9" r=".7"/></svg></button><textarea id="in" rows="1" placeholder="Type a message…" maxlength="1000" name="privo-message" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+  <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.4c-2.4 0-4 2.6-4.5 6.6-.3 2.4.7 3.9 2.3 3.9 1.3 0 2.2-1 3.6-2.3.6-.6 1-.8 2-.8h4c1 0 1.4.2 2 .8 1.4 1.3 2.3 2.3 3.6 2.3 1.6 0 2.6-1.5 2.3-3.9-.5-4-2.1-6.6-4.5-6.6-1.2 0-2 .6-3.6.6h-4c-1.6 0-2.4-.6-3.2-.6z"/><path d="M7.4 10.4v3M5.9 11.9h3"/><circle cx="16.3" cy="10.9" r=".7"/><circle cx="14.9" cy="12.4" r=".7"/><circle cx="17.7" cy="12.4" r=".7"/><circle cx="16.3" cy="13.9" r=".7"/></svg></button><textarea id="in" rows="1" placeholder="Type a message…" maxlength="1000" name="privo-message" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
 <section class="view" id="frs" hidden><div class="top"><button class="icon" id="frback" aria-label="Back">←</button><div class="brand">Friends</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
   <div class="hero" style="text-align:left"><p class="sub" style="text-align:left">Friends you made in chats. See who is online and invite them to chat.</p><div id="flist"></div><p id="fempty" class="sub" style="text-align:center" hidden>No friends yet. Tap Friend during a chat to add someone.</p></div></section>
@@ -407,7 +416,10 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* language */
 let LANG='en';try{LANG=localStorage.getItem('pv-lang')==='bn'?'bn':'en'}catch{}
 const K={
- h1:{en:'Behind the mask,<br><span>say what you mean</span>',bn:'মুখোশের আড়ালে,<br><span>মন খুলে বলো</span>'},
+ h1:{en:'Ready to meet<br><span>someone new?</span>',bn:'নতুন কারও সাথে<br><span>কথা বলতে চাও?</span>'},
+ q1:{en:'Who are you?',bn:'তুমি কে?'},
+ q2:{en:'Where should they be from?',bn:'তারা কোথা থেকে হবে?'},
+ q3:{en:'What do you feel like talking about?',bn:'কী নিয়ে কথা বলতে চাও?'},
  sub:{en:'No signup. No profile. Chats vanish when you leave.',bn:'সাইনআপ নেই, প্রোফাইল নেই। বের হলেই চ্যাট মুছে যায়।'},
  consent:{en:'I am <b>18 or older</b>. I\'ll stay respectful: no harassment, sexual content, spam, numbers, links or personal details.',bn:'আমার বয়স <b>১৮ বা তার বেশি</b>। আমি ভদ্র থাকব: হয়রানি, যৌন কথা, স্প্যাম, নম্বর, লিংক বা ব্যক্তিগত তথ্য নয়।'},
  wf:{en:'<b>Women-friendly mode.</b> Only connect with other women who turned this on (may take longer).',bn:'<b>উইমেন-ফ্রেন্ডলি মোড।</b> শুধু যে নারীরা এটা চালু করেছেন তাদের সাথেই সংযোগ হবে (একটু বেশি সময় লাগতে পারে)।'},
@@ -429,7 +441,7 @@ const BN={'online':'অনলাইন','I am':'আমি','Male':'ছেলে'
 'Type a message…':'মেসেজ লেখো…','Enter a code':'কোড লেখো','Send feedback':'মতামত পাঠাও','Idea':'আইডিয়া','Bug':'সমস্যা','Your message (500 characters max)':'আপনার কথা (সর্বোচ্চ ৫০০ অক্ষর)',
 'Fishing':'মাছ ধরা','Laser':'লেজার','Bubbles':'বুদবুদ','Mouse':'ইঁদুর','Pet':'আদর','Play while you wait · pick a game':'অপেক্ষার সময় খেলো · একটা গেম বাছো',
 'Tap the fish to catch them. Gold fish = 5 points!':'মাছে ট্যাপ করে ধরো। সোনালি মাছ = ৫ পয়েন্ট!','Tap to move the red dot. Tease the cat and make it pounce!':'ট্যাপ করে লাল বিন্দু সরাও। বিড়ালকে খেপিয়ে ঝাঁপ দেওয়াও!','Tap bubbles to pop them. Small and golden ones score more.':'বুদবুদে ট্যাপ করে ফাটাও। ছোট ও সোনালি বুদবুদে বেশি পয়েন্ট।','Tap each mouse the moment it pops out. Faster is better!':'ইঁদুর উঁকি দিলেই ট্যাপ করো। যত দ্রুত, তত ভালো!','Tap or stroke the cat to make it purr. Fill the bar!':'বিড়ালকে ট্যাপ বা আদর করে ঘড়ঘড় করাও। বারটা ভরাও!',
-'Games':'গেম','Enjoying this chat?':'চ্যাট ভালো লাগছে?','You have been talking for a while. Add them as a friend to chat again later.':'অনেকক্ষণ ধরে কথা বলছ। বন্ধু বানিয়ে নাও, পরে আবার কথা বলতে পারবে।','Add friend':'বন্ধু বানাও','They want to be friends':'তারা বন্ধু হতে চায়','Accept to stay connected and chat again later.':'গ্রহণ করলে যোগাযোগ থাকবে, পরে আবার কথা বলা যাবে।','Friend request sent':'বন্ধুত্বের অনুরোধ পাঠানো হয়েছে','Waiting for them to accept…':'তাদের উত্তরের অপেক্ষা…','Pick a name so you can find them later.':'পরে খুঁজে পেতে একটা নাম দাও।','Inviting…':'আমন্ত্রণ যাচ্ছে…','Paused':'বিরতি','Your friend can’t chat right now.':'তোমার বন্ধু এখন কথা বলতে পারছে না।','No reply yet. You can invite again.':'এখনও উত্তর নেই। আবার আমন্ত্রণ জানাতে পারো।','Your friend doesn’t want to chat right now.':'তোমার বন্ধু এখন কথা বলতে চাইছে না।','Your friend doesn’t want to chat right now. Invites are paused for 5 minutes.':'তোমার বন্ধু এখন কথা বলতে চাইছে না। ৫ মিনিট আমন্ত্রণ বন্ধ থাকবে।','Block this friend':'এই বন্ধুকে ব্লক করো','That invite is no longer available.':'এই আমন্ত্রণ আর নেই।','Friend':'বন্ধু','Requested':'অনুরোধ পাঠানো','Friends':'বন্ধুরা',
+'Games':'গেম','Let’s start →':'চলো শুরু করি →','1 of 3':'৩ এর ১','2 of 3':'৩ এর ২','3 of 3':'৩ এর ৩','People in Bangladesh only':'শুধু বাংলাদেশের মানুষ','Anyone, anywhere. Your country first.':'যে কেউ, যেকোনো জায়গার। আগে নিজের দেশ।','Anything':'যেকোনো বিষয়','Meet whoever is next':'পরের যে কেউ','Pick topics':'টপিক বাছো','See who is waiting on each topic':'কোন টপিকে কতজন অপেক্ষায়','No signup · Text & voice · Zero history':'সাইনআপ নেই · টেক্সট ও ভয়েস · শূন্য হিস্ট্রি','Choose Male or Female first.':'আগে ছেলে বা মেয়ে বেছে নাও।','Enjoying this chat?':'চ্যাট ভালো লাগছে?','You have been talking for a while. Add them as a friend to chat again later.':'অনেকক্ষণ ধরে কথা বলছ। বন্ধু বানিয়ে নাও, পরে আবার কথা বলতে পারবে।','Add friend':'বন্ধু বানাও','They want to be friends':'তারা বন্ধু হতে চায়','Accept to stay connected and chat again later.':'গ্রহণ করলে যোগাযোগ থাকবে, পরে আবার কথা বলা যাবে।','Friend request sent':'বন্ধুত্বের অনুরোধ পাঠানো হয়েছে','Waiting for them to accept…':'তাদের উত্তরের অপেক্ষা…','Pick a name so you can find them later.':'পরে খুঁজে পেতে একটা নাম দাও।','Inviting…':'আমন্ত্রণ যাচ্ছে…','Paused':'বিরতি','Your friend can’t chat right now.':'তোমার বন্ধু এখন কথা বলতে পারছে না।','No reply yet. You can invite again.':'এখনও উত্তর নেই। আবার আমন্ত্রণ জানাতে পারো।','Your friend doesn’t want to chat right now.':'তোমার বন্ধু এখন কথা বলতে চাইছে না।','Your friend doesn’t want to chat right now. Invites are paused for 5 minutes.':'তোমার বন্ধু এখন কথা বলতে চাইছে না। ৫ মিনিট আমন্ত্রণ বন্ধ থাকবে।','Block this friend':'এই বন্ধুকে ব্লক করো','That invite is no longer available.':'এই আমন্ত্রণ আর নেই।','Friend':'বন্ধু','Requested':'অনুরোধ পাঠানো','Friends':'বন্ধুরা',
 'Exit chat':'চ্যাট থেকে বের হও','Leave and go back home':'ছেড়ে হোমে ফিরে যাও','Disappearing messages':'অদৃশ্য মেসেজ','Messages vanish after a set time':'নির্দিষ্ট সময় পর মেসেজ মিলিয়ে যায়','Sound':'শব্দ','Beep for new messages':'নতুন মেসেজে টুং শব্দ','Theme':'থিম','Tap to switch':'বদলাতে ট্যাপ করো','Block':'ব্লক করো','Never match with them again':'আর কখনো তার সাথে মিলবে না','Report':'রিপোর্ট','End chat and flag this person':'চ্যাট শেষ করে রিপোর্ট করো','Exit this chat?':'এই চ্যাট থেকে বের হবে?','The chat will end for both of you and you will go back home.':'চ্যাট দুজনের জন্যই শেষ হবে এবং তুমি হোমে ফিরে যাবে।','Exit':'বের হও',
 'Stranger typing':'অচেনা বন্ধু লিখছে','Match by interest':'আগ্রহ অনুযায়ী মিলাও','Pick up to 3. Numbers show how many people are waiting now.':'৩টি পর্যন্ত বাছো। সংখ্যা দেখায় এখন কতজন অপেক্ষায় আছে।','Football':'ফুটবল','Anime':'অ্যানিমে','Study':'পড়াশোনা','Jokes':'মজা',
 'Online':'অনলাইন','In chat':'চ্যাটে আছে','Offline':'অফলাইন','Invite':'আমন্ত্রণ করো','Remove':'মুছো','Name this friend':'বন্ধুর একটা নাম দাও','Save':'সংরক্ষণ','You are friends now!':'তোমরা এখন বন্ধু!','Friend name':'বন্ধুর নাম','Your code, in case you ever need it':'তোমাদের কোড, কখনো দরকার হলে','No friends yet. Tap Friend during a chat to add someone.':'এখনও কোনো বন্ধু নেই। চ্যাটের সময় বন্ধু চেপে কাউকে যোগ করো।','Friends you made in chats. See who is online and invite them to chat.':'চ্যাটে বানানো বন্ধুরা। কে অনলাইনে আছে দেখো ও আমন্ত্রণ জানাও।','invited you to chat':'তোমাকে চ্যাটে আমন্ত্রণ জানিয়েছে','A friend':'একজন বন্ধু','Invite sent. Waiting for them…':'আমন্ত্রণ পাঠানো হয়েছে…','Your friend is not online right now.':'তোমার বন্ধু এখন অনলাইনে নেই।','Your friend is in another chat.':'তোমার বন্ধু অন্য চ্যাটে আছে।','You both like':'তোমাদের দুজনেরই পছন্দ','Nobody was waiting on your topic, so we connected you with someone new.':'তোমার টপিকে কেউ অপেক্ষায় ছিল না, তাই নতুন কারও সাথে সংযুক্ত করেছি।','Friend saved.':'বন্ধু সংরক্ষিত হয়েছে।','Find them in your Friends list.':'বন্ধুদের তালিকায় পাবে।','Finish your current chat first.':'আগে বর্তমান চ্যাট শেষ করো।','NEW':'নতুন','Play games with strangers':'অচেনাদের সাথে গেম খেলো','online now':'এখন অনলাইনে','Start chatting':'কথা শুরু করো','Have a friend code? Join':'বন্ধুর কোড আছে? যোগ দাও','🔒 Zero history':'🔒 শূন্য হিস্ট্রি','No signup, no profile':'সাইনআপ নেই, প্রোফাইল নেই','Chats are temporary':'চ্যাট সাময়িক','Deleted when you leave':'বের হলেই মুছে যায়',
@@ -460,7 +472,10 @@ const vv=window.visualViewport;
 function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');window.scrollTo(0,0);sc()}
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
-const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home')$('#panel').hidden=true;if(id==='frs'){renderFList();presReq()}};
+let step=1;
+function renderStep(){[1,2,3].forEach(i=>$('#st'+i).hidden=i!==step);$$('#prog i').forEach((e,i)=>e.classList.toggle('on',i<step))}
+function showStep(n){step=n;renderStep()}
+const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home'){$('#panel').hidden=true;renderStep()}if(id==='frs'){renderFList();presReq()}};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=L(t);document.body.append(e);setTimeout(()=>e.remove(),2800)}
 const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('Connecting… try again in a moment.')};
 function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onopen=()=>watchSend();ws.onmessage=e=>handle(JSON.parse(e.data));ws.onclose=()=>{if(live)endChat(false);setTimeout(connect,1500)}}
@@ -768,10 +783,11 @@ function applyLang(){
 $('#lang').onclick=()=>{LANG=LANG==='bn'?'en':'bn';try{localStorage.setItem('pv-lang',LANG)}catch{}applyLang()};
 
 /* v6: landing, talk again, leave card */
-$('#go').onclick=$('#go2').onclick=()=>show('home');
-$('#goCode').onclick=()=>{show('home');$('#panel').hidden=false};
-$('#back').onclick=()=>show('land');
-(function(){let seen=false;try{seen=localStorage.getItem('pv-new')==='1'}catch{}const p=$('#newp');if(seen)p.hidden=true;$('#newx').onclick=e=>{e.stopPropagation();p.hidden=true;try{localStorage.setItem('pv-new','1')}catch{}};p.onclick=()=>show('home')})();
+$('#go').onclick=()=>{showStep(1);show('home')};
+$('#goCode').onclick=()=>{showStep(3);show('home');$('#panel').hidden=false};
+$('#back').onclick=()=>{if(step>1)showStep(step-1);else show('land')};
+$('#cx').onclick=()=>$('#xit').click();
+(function(){let seen=false;try{seen=localStorage.getItem('pv-new')==='1'}catch{}const p=$('#newp');if(seen)p.hidden=true;$('#newx').onclick=e=>{e.stopPropagation();p.hidden=true;try{localStorage.setItem('pv-new','1')}catch{}};p.onclick=()=>{showStep(1);show('home')}})();
 let againUntil=0,agI=null;
 function agTick(){const left=Math.ceil((againUntil-Date.now())/1000),b=$('#ag');if(left<=0){b.hidden=true;clearInterval(agI);return}b.hidden=false;b.textContent=L('⟳ Talk again')+' ('+left+'s)'}
 function agStart(sec){againUntil=Math.max(againUntil,Date.now()+(sec||60)*1000);agTick();clearInterval(agI);agI=setInterval(agTick,1000)}
@@ -981,18 +997,19 @@ function handle(m){
   }
 }
 
-function sync(){$('#random').disabled=!($('#ok').checked&&sel.me&&sel.scope);$('#priv').disabled=!$('#ok').checked}
-['me','scope'].forEach(k=>$('#'+k).onclick=e=>{const b=e.target.closest('button');if(!b)return;sel[k]=b.dataset.v;$$('#'+k+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));vib(8);sync()});
+function sync(){$('#random').disabled=!$('#ok').checked}
+['me','scope'].forEach(k=>$('#'+k).onclick=e=>{const b=e.target.closest('button');if(!b)return;sel[k]=b.dataset.v;$$('#'+k+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));vib(8);sync();setTimeout(()=>showStep(k==='me'?2:3),220)});
 let topicCounts={};
-function mbiLabel(){$('#mbil').textContent=L('Match by interest')+(sel.tags.length?' · '+sel.tags.length:'')}
+function mbiLabel(){$('#mbil').textContent=L('Pick topics')+(sel.tags.length?' · '+sel.tags.length:'')}
 function renderTags(){$('#tags').innerHTML=TAGS.map(t=>'<button data-t="'+t+'" aria-pressed="'+sel.tags.includes(t)+'">'+L(t)+(topicCounts[t]?'<small>'+topicCounts[t]+'</small>':'')+'</button>').join('');mbiLabel()}
 $('#tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t,i=sel.tags.indexOf(t);if(i>=0)sel.tags.splice(i,1);else if(sel.tags.length<3)sel.tags.push(t);else return toast('Pick up to 3.');renderTags()};
-$('#mbi').onclick=()=>{const open=$('#topics').hidden;$('#topics').hidden=!open;$('#mbi').setAttribute('aria-expanded',String(open));if(open)out0({t:'topics'})};
+$('#mbi').onclick=()=>{$('#topics').hidden=false;$('#mbi').setAttribute('aria-pressed','true');$('#mbi').setAttribute('aria-expanded','true');$('#anyb').setAttribute('aria-pressed','false');out0({t:'topics'})};
+$('#anyb').onclick=()=>{sel.tags=[];$('#topics').hidden=true;$('#mbi').setAttribute('aria-pressed','false');$('#mbi').setAttribute('aria-expanded','false');$('#anyb').setAttribute('aria-pressed','true');renderTags()};
 setInterval(()=>{if(!$('#home').hidden&&!$('#topics').hidden)out0({t:'topics'})},4000);
 sel.scope='bd';$('#scope button[data-v=bd]').setAttribute('aria-pressed','true');renderTags();
 $('#ok').onchange=sync;
 const startRandom=()=>out({t:'random',me:sel.me,scope:sel.scope,tags:sel.tags,topic:sel.tags.length>0});
-$('#random').onclick=()=>{mode='random';startRandom()};
+$('#random').onclick=()=>{if(!sel.me){toast('Choose Male or Female first.');showStep(1);return}mode='random';startRandom()};
 $('#priv').onclick=()=>{$('#panel').hidden=!$('#panel').hidden};
 $('#create').onclick=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');mode='private';out({t:'create'})};
 const join=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');const c=$('#code').value.trim();if(c.length<6)return toast('Enter the 6-character code.');mode='private';out({t:'join',code:c})};
