@@ -26,6 +26,7 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server, maxPayload: 1048576 });
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const blockedCodes = new Set();
 const watchers = new Map(), CODE_RE = /^[A-Z0-9]{6}$/;
 const rooms = new Map(), pool = new Set(), geo = new Map(), pending = new Map();
 const NB = { BD: ['IN', 'NP', 'BT', 'MM', 'LK', 'PK', 'MV'], IN: ['BD', 'NP', 'BT', 'PK', 'LK', 'MM', 'MV'], NP: ['IN', 'BD', 'BT'], BT: ['IN', 'BD', 'NP'], LK: ['IN', 'MV', 'BD'], PK: ['IN', 'AF', 'IR'], MM: ['BD', 'IN', 'TH'], MV: ['LK', 'IN'] };
@@ -104,6 +105,12 @@ function pair(a, b, mode) {
   send(b, { t: 'matched', mode, tier, met: wantMet(b, a), common });
 }
 
+function failInvite(w, c, res) {
+  const st = w.invs && w.invs[c]; if (!st || !st.active) return;
+  st.active = false; clearTimeout(st.timer); st.n++;
+  if (st.n >= 3) { st.lock = Date.now() + 5 * 60000; st.n = 0; send(w, { t: 'invite_result', code: c, res: 'locked', until: st.lock }); }
+  else send(w, { t: 'invite_result', code: c, res });
+}
 function unwatch(w) { (w.codes || []).forEach(c => { const set = watchers.get(c); if (set) { set.delete(w); if (!set.size) watchers.delete(c); } }); w.codes = []; }
 function detach(c) {
   pool.delete(c);
@@ -229,6 +236,8 @@ wss.on('connection', (ws, req) => {
       case 'watch': {
         unwatch(ws);
         const list = (Array.isArray(m.codes) ? m.codes : []).map(c => String(c).toUpperCase()).filter(c => CODE_RE.test(c)).slice(0, 50);
+        const gone = list.filter(c => blockedCodes.has(c));
+        if (gone.length) { send(ws, { t: 'unfriend', codes: gone }); list.splice(0, list.length, ...list.filter(c => !blockedCodes.has(c))); }
         ws.codes = list;
         list.forEach(c => { if (!watchers.has(c)) watchers.set(c, new Set()); watchers.get(c).add(ws); pairCodes.set(c, Date.now() + 400 * 864e5); });
         break;
@@ -238,13 +247,40 @@ wss.on('connection', (ws, req) => {
         (Array.isArray(m.codes) ? m.codes : []).slice(0, 50).forEach(raw => {
           const c = String(raw).toUpperCase(); if (!CODE_RE.test(c)) return;
           const others = [...(watchers.get(c) || [])].filter(w => w !== ws && w.readyState === 1);
-          out[c] = !others.length ? 'off' : others.some(w => !w.peer) ? 'online' : 'chat';
+          out[c] = blockedCodes.has(c) || !others.length ? 'off' : others.some(w => !w.peer) ? 'online' : 'chat';
         });
         send(ws, { t: 'presence', m: out }); break;
       }
       case 'invite': {
-        const c = String(m.code || '').toUpperCase(); if (!CODE_RE.test(c) || !(ws.codes || []).includes(c) || !allow(ws)) break;
-        (watchers.get(c) || []).forEach(w => { if (w !== ws && w.readyState === 1 && !w.peer) send(w, { t: 'invited', code: c }); });
+        const c = String(m.code || '').toUpperCase();
+        if (!CODE_RE.test(c) || !(ws.codes || []).includes(c) || ws.peer || blockedCodes.has(c) || !allow(ws)) break;
+        const st = (ws.invs = ws.invs || {})[c] || (ws.invs[c] = { n: 0, lock: 0, active: false, timer: null });
+        if (st.lock > Date.now()) { send(ws, { t: 'invite_result', code: c, res: 'locked', until: st.lock }); break; }
+        if (st.active) break;
+        const targets = [...(watchers.get(c) || [])].filter(w => w !== ws && w.readyState === 1 && !w.peer);
+        if (!targets.length) { send(ws, { t: 'invite_result', code: c, res: 'offline' }); break; }
+        st.active = true; targets.forEach(w => send(w, { t: 'invited', code: c }));
+        st.timer = setTimeout(() => failInvite(ws, c, 'timeout'), 35000);
+        break;
+      }
+      case 'invite_decline': {
+        const c = String(m.code || '').toUpperCase(); if (!CODE_RE.test(c)) break;
+        (watchers.get(c) || []).forEach(w => { if (w !== ws) failInvite(w, c, 'declined'); });
+        break;
+      }
+      case 'invite_accept': {
+        const c = String(m.code || '').toUpperCase(); if (!CODE_RE.test(c)) break;
+        const inviter = [...(watchers.get(c) || [])].find(w => w !== ws && w.readyState === 1 && !w.peer && w.invs && w.invs[c] && w.invs[c].active);
+        if (!inviter || ws.peer) { send(ws, { t: 'invite_gone' }); break; }
+        const st = inviter.invs[c]; st.active = false; st.n = 0; clearTimeout(st.timer);
+        [ws, inviter].forEach(w => { pool.delete(w); if (w.room) { if (rooms.get(w.room) === w) rooms.delete(w.room); w.room = null; clearTimeout(w.timer); } });
+        pair(inviter, ws, 'private'); inviter.pc = ws.pc = c; stats.inc('invites_accepted');
+        break;
+      }
+      case 'unfriend': {
+        const c = String(m.code || '').toUpperCase(); if (!CODE_RE.test(c) || m.block !== true) break;
+        blockedCodes.add(c); pairCodes.delete(c); stats.inc('friend_blocks');
+        (watchers.get(c) || []).forEach(w => { if (w !== ws) send(w, { t: 'unfriend', codes: [c] }); });
         break;
       }
       case 'topics': {
@@ -254,7 +290,7 @@ wss.on('connection', (ws, req) => {
       case 'leave': detach(ws); break;
     }
   });
-  ws.on('close', () => { unwatch(ws); detach(ws); broadcastOnline(); });
+  ws.on('close', () => { Object.values(ws.invs || {}).forEach(x => clearTimeout(x.timer)); unwatch(ws); detach(ws); broadcastOnline(); });
   ws.on('error', () => {});
 });
 

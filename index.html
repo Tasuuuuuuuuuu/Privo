@@ -260,6 +260,16 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 .fst.online{color:var(--green)}.fst.chat{color:#ff9a3c}.fst.off{color:#8b8fa3}
 .fit .inv{padding:8px 14px;border-radius:12px;background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;font-weight:700;font-size:13px}.fit .inv:disabled{opacity:.35}
 .fit .fx{background:none;color:var(--muted);font-size:16px;padding:6px}
+
+@keyframes tspin{to{transform:rotate(360deg)}}@keyframes tpulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+.tyo{width:20px;height:20px;border-radius:50%;border:2.5px solid transparent;border-top-color:var(--pink);border-right-color:var(--blue);position:relative;animation:tspin .85s linear infinite;flex:none;box-shadow:none}
+.tyo::after{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pink));top:auto;left:auto;width:auto;height:auto;margin:0;box-shadow:none;animation:tpulse 1.2s ease-in-out infinite}
+.fcard{align-self:center;width:min(100%,320px);padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:in .35s ease;box-shadow:0 10px 30px -14px rgba(79,107,255,.6);margin:4px 0}
+.fcic{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;color:#fff}
+.fcard b{font-size:15px}.fcard p{margin:0;font-size:13px;color:var(--muted)}
+.fcr{display:flex;gap:8px;width:100%;margin-top:6px}.fcr button{flex:1;padding:11px;border-radius:14px;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line)}.fcr .pri{background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;border:0}
+.invb{display:block;width:100%;margin-top:8px;background:none;color:#ff5c6c;font-size:12px;font-weight:700;padding:6px}
+.fit .fnote{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -375,7 +385,7 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 <section class="view" id="frs" hidden><div class="top"><button class="icon" id="frback" aria-label="Back">←</button><div class="brand">Friends</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
   <div class="hero" style="text-align:left"><p class="sub" style="text-align:left">Friends you made in chats. See who is online and invite them to chat.</p><div id="flist"></div><p id="fempty" class="sub" style="text-align:center" hidden>No friends yet. Tap Friend during a chat to add someone.</p></div></section>
 </div>
-<div id="inv" class="glass" hidden><p id="invt"></p><div class="mb"><button id="invn">Not now</button><button id="invy">Accept</button></div></div>
+<div id="inv" class="glass" hidden><p id="invt"></p><div class="mb"><button id="invn">Not now</button><button id="invy">Accept</button></div><button id="invb" class="invb">Block this friend</button></div>
 <div id="fnm" class="ovl" hidden><div class="mbox glass"><h3>You are friends now!</h3><p>Name this friend</p><input id="fnn" maxlength="24" placeholder="Friend name" autocomplete="off"><p style="margin-top:14px">Your code, in case you ever need it</p><div class="cbx"><b id="fnc"></b><button id="fncc">Copy</button></div><div class="mb" style="margin-top:14px"><button id="fns">Save</button></div></div></div>
 <div id="fbm" class="ovl" hidden><div class="mbox glass"><h3>Send feedback</h3><select id="fbk"><option value="idea">Idea</option><option value="bug">Bug</option><option value="other">Other</option></select><textarea id="fbt" maxlength="500" rows="4" placeholder="Your message (500 characters max)"></textarea><div class="mb" style="margin-top:12px"><button id="fbn">Cancel</button><button id="fby">Send</button></div></div></div>
 <div id="cf" class="ovl" hidden><div class="mbox glass"><h3 id="cft"></h3><p id="cfp"></p><div class="mb"><button id="cfn">Keep chatting</button><button id="cfy">Leave</button></div></div></div>
@@ -413,7 +423,7 @@ const BN={'online':'অনলাইন','I am':'আমি','Male':'ছেলে'
 'Type a message…':'মেসেজ লেখো…','Enter a code':'কোড লেখো','Send feedback':'মতামত পাঠাও','Idea':'আইডিয়া','Bug':'সমস্যা','Your message (500 characters max)':'আপনার কথা (সর্বোচ্চ ৫০০ অক্ষর)',
 'Fishing':'মাছ ধরা','Laser':'লেজার','Bubbles':'বুদবুদ','Mouse':'ইঁদুর','Pet':'আদর','Play while you wait · pick a game':'অপেক্ষার সময় খেলো · একটা গেম বাছো',
 'Tap the fish to catch them. Gold fish = 5 points!':'মাছে ট্যাপ করে ধরো। সোনালি মাছ = ৫ পয়েন্ট!','Tap to move the red dot. Tease the cat and make it pounce!':'ট্যাপ করে লাল বিন্দু সরাও। বিড়ালকে খেপিয়ে ঝাঁপ দেওয়াও!','Tap bubbles to pop them. Small and golden ones score more.':'বুদবুদে ট্যাপ করে ফাটাও। ছোট ও সোনালি বুদবুদে বেশি পয়েন্ট।','Tap each mouse the moment it pops out. Faster is better!':'ইঁদুর উঁকি দিলেই ট্যাপ করো। যত দ্রুত, তত ভালো!','Tap or stroke the cat to make it purr. Fill the bar!':'বিড়ালকে ট্যাপ বা আদর করে ঘড়ঘড় করাও। বারটা ভরাও!',
-'Games':'গেম','Friend':'বন্ধু','Requested':'অনুরোধ পাঠানো','Friends':'বন্ধুরা',
+'Games':'গেম','Enjoying this chat?':'চ্যাট ভালো লাগছে?','You have been talking for a while. Add them as a friend to chat again later.':'অনেকক্ষণ ধরে কথা বলছ। বন্ধু বানিয়ে নাও, পরে আবার কথা বলতে পারবে।','Add friend':'বন্ধু বানাও','They want to be friends':'তারা বন্ধু হতে চায়','Accept to stay connected and chat again later.':'গ্রহণ করলে যোগাযোগ থাকবে, পরে আবার কথা বলা যাবে।','Friend request sent':'বন্ধুত্বের অনুরোধ পাঠানো হয়েছে','Waiting for them to accept…':'তাদের উত্তরের অপেক্ষা…','Pick a name so you can find them later.':'পরে খুঁজে পেতে একটা নাম দাও।','Inviting…':'আমন্ত্রণ যাচ্ছে…','Paused':'বিরতি','Your friend can’t chat right now.':'তোমার বন্ধু এখন কথা বলতে পারছে না।','No reply yet. You can invite again.':'এখনও উত্তর নেই। আবার আমন্ত্রণ জানাতে পারো।','Your friend doesn’t want to chat right now.':'তোমার বন্ধু এখন কথা বলতে চাইছে না।','Your friend doesn’t want to chat right now. Invites are paused for 5 minutes.':'তোমার বন্ধু এখন কথা বলতে চাইছে না। ৫ মিনিট আমন্ত্রণ বন্ধ থাকবে।','Block this friend':'এই বন্ধুকে ব্লক করো','That invite is no longer available.':'এই আমন্ত্রণ আর নেই।','Friend':'বন্ধু','Requested':'অনুরোধ পাঠানো','Friends':'বন্ধুরা',
 'Exit chat':'চ্যাট থেকে বের হও','Leave and go back home':'ছেড়ে হোমে ফিরে যাও','Disappearing messages':'অদৃশ্য মেসেজ','Messages vanish after a set time':'নির্দিষ্ট সময় পর মেসেজ মিলিয়ে যায়','Sound':'শব্দ','Beep for new messages':'নতুন মেসেজে টুং শব্দ','Theme':'থিম','Tap to switch':'বদলাতে ট্যাপ করো','Block':'ব্লক করো','Never match with them again':'আর কখনো তার সাথে মিলবে না','Report':'রিপোর্ট','End chat and flag this person':'চ্যাট শেষ করে রিপোর্ট করো','Exit this chat?':'এই চ্যাট থেকে বের হবে?','The chat will end for both of you and you will go back home.':'চ্যাট দুজনের জন্যই শেষ হবে এবং তুমি হোমে ফিরে যাবে।','Exit':'বের হও',
 'Stranger typing':'অচেনা বন্ধু লিখছে','Match by interest':'আগ্রহ অনুযায়ী মিলাও','Pick up to 3. Numbers show how many people are waiting now.':'৩টি পর্যন্ত বাছো। সংখ্যা দেখায় এখন কতজন অপেক্ষায় আছে।','Football':'ফুটবল','Anime':'অ্যানিমে','Study':'পড়াশোনা','Jokes':'মজা',
 'Online':'অনলাইন','In chat':'চ্যাটে আছে','Offline':'অফলাইন','Invite':'আমন্ত্রণ করো','Remove':'মুছো','Name this friend':'বন্ধুর একটা নাম দাও','Save':'সংরক্ষণ','You are friends now!':'তোমরা এখন বন্ধু!','Friend name':'বন্ধুর নাম','Your code, in case you ever need it':'তোমাদের কোড, কখনো দরকার হলে','No friends yet. Tap Friend during a chat to add someone.':'এখনও কোনো বন্ধু নেই। চ্যাটের সময় বন্ধু চেপে কাউকে যোগ করো।','Friends you made in chats. See who is online and invite them to chat.':'চ্যাটে বানানো বন্ধুরা। কে অনলাইনে আছে দেখো ও আমন্ত্রণ জানাও।','invited you to chat':'তোমাকে চ্যাটে আমন্ত্রণ জানিয়েছে','A friend':'একজন বন্ধু','Invite sent. Waiting for them…':'আমন্ত্রণ পাঠানো হয়েছে…','Your friend is not online right now.':'তোমার বন্ধু এখন অনলাইনে নেই।','Your friend is in another chat.':'তোমার বন্ধু অন্য চ্যাটে আছে।','You both like':'তোমাদের দুজনেরই পছন্দ','Nobody was waiting on your topic, so we connected you with someone new.':'তোমার টপিকে কেউ অপেক্ষায় ছিল না, তাই নতুন কারও সাথে সংযুক্ত করেছি।','Friend saved.':'বন্ধু সংরক্ষিত হয়েছে।','Find them in your Friends list.':'বন্ধুদের তালিকায় পাবে।','Finish your current chat first.':'আগে বর্তমান চ্যাট শেষ করো।','NEW':'নতুন','Play games with strangers':'অচেনাদের সাথে গেম খেলো','online now':'এখন অনলাইনে','Start chatting':'কথা শুরু করো','Have a friend code? Join':'বন্ধুর কোড আছে? যোগ দাও','🔒 Zero history':'🔒 শূন্য হিস্ট্রি','No signup, no profile':'সাইনআপ নেই, প্রোফাইল নেই','Chats are temporary':'চ্যাট সাময়িক','Deleted when you leave':'বের হলেই মুছে যায়',
@@ -489,7 +499,7 @@ log.addEventListener('touchmove',e=>{if(!sb)return;dx=e.touches[0].clientX-sx;if
 log.addEventListener('touchend',()=>{if(!sb)return;sb.style.transform='';if(dx>55){setReply(sb.dataset.id);vib(20)}sb=null;dx=0});
 
 function cryCat(){const d=document.createElement('div');d.className='cry';d.innerHTML='<svg viewBox="0 0 120 112" width="74" height="69" aria-hidden="true"><use href="#cat"/><use href="#ex-sad"/><path class="tear" d="M42,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/><path class="tear t2" d="M78,72q-3,7 0,10q3,-3 0,-10z" fill="#6bc4ff"/></svg>';log.append(d);sc()}
-function endChat(sad){
+function endChat(sad){dropFriendCard();
   live=false;gReset();hideBn();hideTip();clearTimeout(tipT);$('#in').disabled=true;$('#send').disabled=true;$('#mic').disabled=true;$('#typing').textContent='';closePicker();clearReply();closeRec();clearTimeout(idleT);
   sys(sad?'Stranger left the chat.':'Connection lost.',null,'red');setNext(mode==='random'?'New chat':'Home');
   if(sad){mood('sad');cryCat();setWho('Stranger left')}leaveCard(sad);
@@ -570,7 +580,20 @@ function askVoice(){if(vPend)return toast('Waiting for their reply…');out({t:'
 function hideBn(){const b=$('#bn');b.hidden=true;b.textContent=''}
 function banner(text,btns){const b=$('#bn');b.textContent='';const p=document.createElement('p');p.textContent=L(text);b.append(p);btns.forEach(x=>{const k=document.createElement('button');k.textContent=L(x.l);k.onclick=()=>{hideBn();x.fn()};b.append(k)});b.hidden=false;vib(25)}
 function hideTip(){$('#tip').hidden=true;$('#fr').classList.remove('pulse')}
-function revealFriend(){if(!live||mode!=='random')return;$('#fr').hidden=false;$('#fr').classList.add('pop');maybeTip()}
+let fcard=null;
+function dropFriendCard(){if(fcard){fcard.remove();fcard=null}}
+function friendCard(kind){
+  if(!live)return;if(kind==='offer'&&fcard)return;
+  if(!fcard){fcard=document.createElement('div');fcard.className='fcard';log.append(fcard)}
+  fcard.textContent='';const ic=document.createElement('div');ic.className='fcic';ic.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3.1-6 7-6 1.4 0 2.6.3 3.7.9"/><circle cx="18" cy="17" r="4"/><path d="M18 15v4M16 17h4"/></svg>';
+  const t=document.createElement('b'),p=document.createElement('p'),row=document.createElement('div');row.className='fcr';
+  const btn=(label,cls,fn)=>{const b=document.createElement('button');b.textContent=L(label);if(cls)b.className=cls;b.onclick=fn;row.append(b)};
+  if(kind==='offer'){t.textContent=L('Enjoying this chat?');p.textContent=L('You have been talking for a while. Add them as a friend to chat again later.');btn('Add friend','pri',()=>out({t:'friend'}));btn('Not now','',dropFriendCard)}
+  else if(kind==='ask'){t.textContent=L('They want to be friends');p.textContent=L('Accept to stay connected and chat again later.');btn('Accept','pri',()=>out({t:'friend'}));btn('Not now','',dropFriendCard)}
+  else if(kind==='sent'){t.textContent=L('Friend request sent');p.textContent=L('Waiting for them to accept…')}
+  else{t.textContent=L('You are friends now!');p.textContent=L('Pick a name so you can find them later.')}
+  fcard.append(ic,t,p);if(row.children.length)fcard.append(row);sc()}
+function revealFriend(){if(!live||mode!=='random')return;friendCard('offer')}
 function maybeTip(){if(tipSeen||!live||mode!=='random')return;tipSeen=true;try{localStorage.setItem('pv-tip','1')}catch{}$('#tip').hidden=false;$('#fr').classList.add('pulse');setTimeout(hideTip,10000)}
 function askConfirm(title,text,yes,cb){$('#cft').textContent=L(title);$('#cfp').textContent=L(text);$('#cfy').textContent=L(yes);$('#cf').hidden=false;
   const close=()=>{$('#cf').hidden=true};$('#cfn').onclick=close;$('#cfy').onclick=()=>{close();cb()};$('#cf').onclick=e=>{if(e.target.id==='cf')close()}}
@@ -761,7 +784,7 @@ const out0=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
 let presence={},invT=null;
 function watchSend(){out0({t:'watch',codes:getFr().map(x=>x.c)})}
 function presReq(){const k=getFr().map(x=>x.c);if(k.length)out0({t:'presence',codes:k})}
-setInterval(()=>{if(!$('#frs').hidden)presReq()},6000);
+setInterval(()=>{if(!$('#frs').hidden)presReq()},6000);setInterval(()=>{if(!$('#frs').hidden)renderFList()},1000);
 function saveFriend(code,name){const a=getFr().filter(x=>x.c!==code);a.unshift({c:code,name:(name||'Friend').slice(0,24),at:Date.now()});try{localStorage.setItem('pv-friends',JSON.stringify(a.slice(0,50)))}catch{}renderFr();renderFList();watchSend()}
 function delFriend(code){try{localStorage.setItem('pv-friends',JSON.stringify(getFr().filter(x=>x.c!==code)))}catch{}renderFr();renderFList();watchSend()}
 function renameFriend(code){const f=getFr().find(x=>x.c===code);if(!f)return;const n=prompt(L('Friend name'),f.name||'Friend');if(n&&n.trim()){f.name=n.trim().slice(0,24);try{localStorage.setItem('pv-friends',JSON.stringify(getFr().map(x=>x.c===code?f:x)))}catch{}renderFr();renderFList()}}
@@ -773,13 +796,19 @@ function renderFList(){const box=$('#flist');if(!box)return;const a=getFr();box.
     const sm=document.createElement('small');sm.textContent=x.c.slice(0,3)+'-'+x.c.slice(3);
     const s=document.createElement('span');s.className='fst '+st;s.append(document.createElement('i'),document.createTextNode(L(st==='online'?'Online':st==='chat'?'In chat':'Offline')));
     nm.append(b,sm,document.createElement('br'),s);
-    const inv=document.createElement('button');inv.className='inv';inv.textContent=L('Invite');inv.disabled=st!=='online';inv.onclick=()=>inviteFriend(x);
+    const is=invState[x.c],left=is&&is.lock?Math.ceil((is.lock-Date.now())/1000):0;if(is&&is.lock&&left<=0){delete invState[x.c]}
+    const inv=document.createElement('button');inv.className='inv';const busy=invState[x.c];
+    inv.textContent=busy&&busy.inviting?L('Inviting…'):busy&&busy.lock?L('Paused')+' '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):L('Invite');inv.disabled=st!=='online'||!!busy;inv.onclick=()=>inviteFriend(x);
+    if(busy&&busy.lock){const nt=document.createElement('span');nt.className='fnote';nt.textContent=L('Your friend doesn’t want to chat right now.');nm.append(nt)}
     const del=document.createElement('button');del.className='fx';del.textContent='✕';del.setAttribute('aria-label','Remove');del.onclick=()=>{if(confirm(L('Remove')+'?'))delFriend(x.c)};
     it.append(av,nm,inv,del);box.append(it)})}
-function inviteFriend(f){const st=presence[f.c];if(st!=='online')return toast(st==='chat'?'Your friend is in another chat.':'Your friend is not online right now.');
-  mode='private';out({t:'invite',code:f.c});out({t:'join',code:f.c});toast('Invite sent. Waiting for them…')}
-function showInvite(code){const f=getFr().find(x=>x.c===code);notify();$('#invt').textContent=(f?f.name:L('A friend'))+' '+L('invited you to chat');$('#inv').hidden=false;clearTimeout(invT);invT=setTimeout(()=>{$('#inv').hidden=true},30000);
-  $('#invy').onclick=()=>{$('#inv').hidden=true;if(live){toast('Finish your current chat first.');return}mode='private';out({t:'join',code})};$('#invn').onclick=()=>{$('#inv').hidden=true}}
+let invState={};
+function inviteFriend(f){const st=presence[f.c];if(invState[f.c])return;if(st!=='online')return toast(st==='chat'?'Your friend is in another chat.':'Your friend is not online right now.');
+  invState[f.c]={inviting:true};out({t:'invite',code:f.c});renderFList()}
+function showInvite(code){const f=getFr().find(x=>x.c===code);notify();$('#invt').textContent=(f?f.name:L('A friend'))+' '+L('invited you to chat');$('#inv').hidden=false;clearTimeout(invT);invT=setTimeout(()=>{$('#inv').hidden=true},32000);
+  $('#invy').onclick=()=>{$('#inv').hidden=true;if(live){toast('Finish your current chat first.');return}mode='private';out({t:'invite_accept',code})};
+  $('#invn').onclick=()=>{$('#inv').hidden=true;out({t:'invite_decline',code})};
+  $('#invb').onclick=()=>{if(confirm(L('Block this friend')+'?')){$('#inv').hidden=true;out({t:'unfriend',code,block:true});delFriend(code)}}}
 function askFriendName(code){$('#fnn').value='';$('#fnc').textContent=code.slice(0,3)+'-'+code.slice(3);$('#fnm').hidden=false;
   $('#fncc').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Copied')}catch{}};
   $('#fns').onclick=()=>{saveFriend(code,$('#fnn').value.trim()||'Friend');$('#fnm').hidden=true;toast('Friend saved.');party('happy','You are friends now!','Find them in your Friends list.')}}
@@ -906,7 +935,7 @@ function handle(m){
     case 'searching':$('#wt').textContent=L('Looking for someone…');$('#cw').hidden=true;$('#wd').hidden=false;show('wait');fishStart();break;
     case 'code':$('#wt').textContent=L(m.wait?'Waiting for the other person':'Waiting for your friend');$('#cn').textContent=L(m.wait?'Ask them to enter this same code. It stays valid for 15 minutes.':'Send this code to one person. It works once and expires in 15 minutes.');$('#cs').textContent=m.code.slice(0,3)+'-'+m.code.slice(3);$('#cw').hidden=false;show('wait');fishStart();break;
     case 'matched':
-      fishStop();clearInterval(agI);$('#ag').hidden=true;againUntil=0;mode=m.mode;live=true;msgs={};gReset();vok=false;vPend=false;exch=0;hideBn();hideTip();clearTimeout(tipT);tipT=setTimeout(revealFriend,60000);log.textContent='';clearReply();timerSec=0;tmLabel();closeRec();
+      invState={};dropFriendCard();fishStop();clearInterval(agI);$('#ag').hidden=true;againUntil=0;mode=m.mode;live=true;msgs={};gReset();vok=false;vPend=false;exch=0;hideBn();hideTip();clearTimeout(tipT);tipT=setTimeout(revealFriend,60000);log.textContent='';clearReply();timerSec=0;tmLabel();closeRec();
       ['#in','#send','#mic'].forEach(s=>$(s).disabled=false);setFr('Friend');$('#fr').hidden=true;$('#fr').classList.remove('pulse','pop');mood('none');
       setWho(mode==='private'?'Private room':'Stranger');setNext(mode==='private'?'Leave':'Next');
       sys(mode==='private'?'Connected. Say hi!':m.tier===0?'Connected with someone from your country. Say hi!':m.tier===1?'Connected with someone from a nearby country. Say hi!':'Connected with someone from another country. Say hi!');
@@ -924,15 +953,18 @@ function handle(m){
     case 'again_no':toast('Too late: this chat can’t be resumed.');break;
     case 'typing':showTyping();clearTimeout(typeT);typeT=setTimeout(()=>$('#typing').textContent='',2000);break;
     case 'blocked':{const x=msgs[m.id];if(x){x.r.remove();delete msgs[m.id]}toast(m.why==='abuse'?'Please keep it respectful.':m.why==='number'?'Phone numbers can’t be shared.':m.why==='link'?'Links can’t be shared.':'Social media handles can’t be shared.');break}
-    case 'friendwait':toast('Friend request sent. Waiting for them…');setFr('Requested');break;
-    case 'friendask':notify();banner('💌 They sent you a friend request',[{l:'Accept',fn:()=>out({t:'friend'})},{l:'Not now',fn:()=>{}}]);$('#fr').hidden=false;$('#fr').classList.add('pulse');break;
+    case 'friendwait':setFr('Requested');friendCard('sent');break;
+    case 'friendask':notify();friendCard('ask');break;
     case 'vreq':notify();banner('🎙 They want to send you a voice message',[{l:'Allow',fn:()=>{out({t:'vgrant'});sys('You allowed voice messages.')}},{l:'No thanks',fn:()=>out({t:'vdeny'})}]);break;
     case 'vgrant':vok=true;vPend=false;sys('They allowed voice messages. Tap the mic to record.');toast('Voice allowed. Tap the mic to record.');break;
     case 'vdeny':vPend=false;sys('They prefer text for now.');toast('They prefer text only for now.');break;
     case 'vneed':vok=false;toast('Ask for permission first.');break;
-    case 'friend':{setFr('Friends');$('#fr').hidden=false;$('#fr').classList.remove('pulse');hideTip();hideBn();askFriendName(m.code);break}
+    case 'friend':{setFr('Friends');friendCard('done');hideBn();askFriendName(m.code);break}
     case 'presence':presence=m.m||{};renderFList();break;
     case 'invited':showInvite(m.code);break;
+    case 'invite_result':{const r=m.res;if(r==='locked'){invState[m.code]={lock:m.until};toast('Your friend doesn’t want to chat right now. Invites are paused for 5 minutes.')}else{delete invState[m.code];toast(r==='declined'?'Your friend can’t chat right now.':r==='timeout'?'No reply yet. You can invite again.':'Your friend is not online right now.')}renderFList();break}
+    case 'invite_gone':toast('That invite is no longer available.');break;
+    case 'unfriend':(m.codes||[]).forEach(k=>{try{localStorage.setItem('pv-friends',JSON.stringify(getFr().filter(x=>x.c!==k)))}catch{}});renderFr();renderFList();watchSend();break;
     case 'topics':topicCounts=m.m||{};renderTags();break;
     case 'ended':endChat(true);break;
     case 'slow':toast('Slow down a little.');break;
